@@ -249,7 +249,7 @@
       <item>
        <widget class="QCheckBox" name="crashDumpCheckBox">
         <property name="text">
-         <string comment="Checkbox">Include crash dump (helps us find the cause, but can contain your Windows username or file paths)</string>
+         <string comment="Checkbox">Include crash dump (helps us find the cause, but can contain your OS username or file paths)</string>
         </property>
        </widget>
       </item>
