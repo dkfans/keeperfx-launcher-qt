@@ -32,7 +32,10 @@ ExtraDiskSpaceRequired=640329910
 ; Show "Select Setup Language" dialog
 ShowLanguageDialog=yes
 ; Theme style of the wizard
-; 'dynamic' switches between light and dark mode depending on the OS settings
+; Format: <base style> <appearance mode>
+; Base styles: classic, modern
+; Modes: light, dark, dynamic
+; 'dynamic' mode switches between light and dark mode depending on the OS settings
 WizardStyle=modern dynamic
 
 [Files]
