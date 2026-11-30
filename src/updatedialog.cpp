@@ -23,6 +23,8 @@
 
 #include <zlib.h>
 
+#define MAX_CONCURRENT_DOWNLOADS 16
+
 #define AUTO_UPDATE_MESSAGEBOX_TIMER 2500
 
 UpdateDialog::UpdateDialog(QWidget *parent, KfxVersion::VersionInfo versionInfo, bool autoUpdate)
@@ -525,6 +527,8 @@ void UpdateDialog::closeEvent(QCloseEvent *event)
     // Ask if user is sure
     int result = QMessageBox::question(this, tr("Confirmation", "MessageBox Title"), tr("Are you sure you want to cancel the update?", "MessageBox Text"));
     if (result == QMessageBox::Yes) {
+        downloadAborted = true;
+        downloadQueue.clear();
         event->accept();
     } else {
         event->ignore();
@@ -560,46 +564,74 @@ void UpdateDialog::downloadFiles(const QString &baseUrl)
     // Count downloaded files
     downloadedFiles = 0;
 
-    for (const QString &filePath : std::as_const(updateList)) {
-        QUrl url(baseUrl + filePath);
-        QNetworkRequest request(url);
+    // Setup download pool
+    activeDownloads = 0;
+    downloadAborted = false;
+    downloadBaseUrl = baseUrl;
+    downloadQueue = updateList;
 
-        // Disable HTTP/2 usage
-        // We do this because otherwise we flood the server with requests
-        // TODO: queue and limit parallel requests
-        request.setAttribute(QNetworkRequest::Http2AllowedAttribute, false);
+    // Start downloading
+    startNextDownloads();
+}
+
+void UpdateDialog::startNextDownloads()
+{
+    while (!downloadAborted && activeDownloads < MAX_CONCURRENT_DOWNLOADS && !downloadQueue.isEmpty()) {
+        QString filePath = downloadQueue.takeFirst();
+        activeDownloads++;
+
+        QUrl url(downloadBaseUrl + filePath);
+        QNetworkRequest request(url);
+        request.setAttribute(QNetworkRequest::Http2AllowedAttribute, true);
 
         QNetworkReply *reply = networkManager->get(request);
         connect(reply, &QNetworkReply::finished, this, [this, reply, filePath]() {
-            if (reply->error() == QNetworkReply::NoError) {
-                QByteArray fileData = reply->readAll();
+            activeDownloads--;
 
-                QString tempFilePath = tempDir.absolutePath() + filePath;
-                QDir().mkpath(QFileInfo(tempFilePath).path());
-
-                // Open the temporary file
-                QFile tempFile(tempFilePath);
-                if (tempFile.open(QIODevice::WriteOnly)) {
-                    // Write the file
-                    qint64 bytesWritten = tempFile.write(fileData);
-                    tempFile.flush(); // Ensure data is written
-                    tempFile.close();
-
-                    // Verify file is written
-                    if (bytesWritten == fileData.size()) {
-                        emit appendLog(QString("Downloaded: %1").arg(filePath));
-                    } else {
-                        emit appendLog(QString("Failed to write: %1").arg(tempFilePath));
-                    }
-                } else {
-                    emit appendLog(QString("Failed to open file for writing: %1").arg(tempFilePath));
-                }
-            } else {
-                emit appendLog(QString("Failed to download: %1 -> %2").arg(filePath, reply->errorString()));
+            if (downloadAborted) {
+                reply->deleteLater();
+                return;
             }
+
+            if (reply->error() != QNetworkReply::NoError) {
+                downloadAborted = true;
+                downloadQueue.clear();
+                emit appendLog(QString("Failed to download: %1 -> %2").arg(filePath, reply->errorString()));
+                emit setUpdateFailed(tr("Failed to download file: %1 (%2)", "Failure Message").arg(filePath, reply->errorString()));
+                reply->deleteLater();
+                return;
+            }
+
+            QByteArray fileData = reply->readAll();
             reply->deleteLater();
 
+            QString tempFilePath = tempDir.absolutePath() + filePath;
+            QDir().mkpath(QFileInfo(tempFilePath).path());
+
+            QFile tempFile(tempFilePath);
+            if (!tempFile.open(QIODevice::WriteOnly)) {
+                downloadAborted = true;
+                downloadQueue.clear();
+                emit appendLog(QString("Failed to open file for writing: %1").arg(tempFilePath));
+                emit setUpdateFailed(tr("Failed to open file for writing: %1", "Failure Message").arg(tempFilePath));
+                return;
+            }
+
+            qint64 bytesWritten = tempFile.write(fileData);
+            tempFile.flush();
+            tempFile.close();
+
+            if (bytesWritten != fileData.size()) {
+                downloadAborted = true;
+                downloadQueue.clear();
+                emit appendLog(QString("Failed to write: %1").arg(tempFilePath));
+                emit setUpdateFailed(tr("Failed to write file: %1", "Failure Message").arg(tempFilePath));
+                return;
+            }
+
+            emit appendLog(QString("Downloaded: %1").arg(filePath));
             emit fileDownloadProgress();
+            startNextDownloads();
         });
     }
 }

@@ -72,4 +72,10 @@ private:
     void backupSaves(QList<SaveFile *> saveFiles);
 
     QElapsedTimer downloadTimer;
+
+    void startNextDownloads();
+    QStringList downloadQueue;
+    QString downloadBaseUrl;
+    int activeDownloads = 0;
+    bool downloadAborted = false;
 };
