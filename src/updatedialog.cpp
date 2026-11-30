@@ -21,6 +21,7 @@
 #include <QTimer>
 #include <QElapsedTimer>
 
+#include <algorithm>
 #include <zlib.h>
 
 #define MAX_CONCURRENT_DOWNLOADS 24
@@ -535,6 +536,23 @@ void UpdateDialog::closeEvent(QCloseEvent *event)
     }
 }
 
+bool UpdateDialog::isPriorityFile(const QString &filePath) const
+{
+    if (filePath == "/keeperfx-launcher-qt.exe" || filePath == "/keeperfx-launcher-qt") {
+        return true;
+    }
+    if (filePath.startsWith("/sound/", Qt::CaseInsensitive)) {
+        return true;
+    }
+    if (filePath.endsWith(".dll", Qt::CaseInsensitive) || filePath.endsWith(".so", Qt::CaseInsensitive)) {
+        return true;
+    }
+    if (QFileInfo(filePath).fileName().compare("creature.jty", Qt::CaseInsensitive) == 0) {
+        return true;
+    }
+    return false;
+}
+
 void UpdateDialog::downloadFiles(const QString &baseUrl)
 {
     // Create temp dir
@@ -554,13 +572,6 @@ void UpdateDialog::downloadFiles(const QString &baseUrl)
         return;
     }
 
-    // Set progress bar to track total files
-    emit setProgressMaximum(totalFiles);
-    emit setProgressBarFormat(tr("Downloading: %p%", "Progress bar"));
-
-    // Start download timer
-    downloadTimer.start();
-
     // Count downloaded files
     downloadedFiles = 0;
 
@@ -569,6 +580,18 @@ void UpdateDialog::downloadFiles(const QString &baseUrl)
     downloadAborted = false;
     downloadBaseUrl = baseUrl;
     downloadQueue = updateList;
+
+    // Prioritize large/critical files so they start downloading first
+    std::stable_partition(downloadQueue.begin(), downloadQueue.end(), [this](const QString &filePath) {
+        return isPriorityFile(filePath);
+    });
+
+    // Set progress bar to track total files
+    emit setProgressMaximum(totalFiles);
+    emit setProgressBarFormat(tr("Downloading: %p%", "Progress bar"));
+
+    // Start download timer
+    downloadTimer.start();
 
     // Start downloading
     startNextDownloads();
@@ -645,7 +668,7 @@ void UpdateDialog::onFileDownloadProgress()
     // If all files are downloaded
     if (downloadedFiles == totalFiles) {
 
-        // Debug time it took to download everything
+        // Get duration it took to download everything
         qint64 elapsedMs = downloadTimer.elapsed();
         qint64 minutes = elapsedMs / 60000;
         qint64 seconds = (elapsedMs % 60000) / 1000;
@@ -658,11 +681,10 @@ void UpdateDialog::onFileDownloadProgress()
         } else {
             durationString = QString("%1ms").arg(ms);
         }
-        emit appendLog(QString("All files downloaded successfully in %1").arg(durationString));
 
         // Show user
         emit clearProgressBar();
-        emit appendLog("All files downloaded successfully");
+        emit appendLog(QString("All files downloaded successfully in %1").arg(durationString));
 
         // Start copying files to KeeperFX dir
         emit appendLog("Moving files to KeeperFX directory...");

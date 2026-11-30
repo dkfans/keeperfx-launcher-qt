@@ -73,6 +73,8 @@ private:
 
     QElapsedTimer downloadTimer;
 
+    bool isPriorityFile(const QString &filePath) const;
+
     void startNextDownloads();
     QStringList downloadQueue;
     QString downloadBaseUrl;
