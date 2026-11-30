@@ -19,6 +19,7 @@
 #include <QThread>
 #include <QThreadPool>
 #include <QTimer>
+#include <QElapsedTimer>
 
 #include <zlib.h>
 
@@ -553,6 +554,9 @@ void UpdateDialog::downloadFiles(const QString &baseUrl)
     emit setProgressMaximum(totalFiles);
     emit setProgressBarFormat(tr("Downloading: %p%", "Progress bar"));
 
+    // Start download timer
+    downloadTimer.start();
+
     // Count downloaded files
     downloadedFiles = 0;
 
@@ -608,6 +612,22 @@ void UpdateDialog::onFileDownloadProgress()
 
     // If all files are downloaded
     if (downloadedFiles == totalFiles) {
+
+        // Debug time it took to download everything
+        qint64 elapsedMs = downloadTimer.elapsed();
+        qint64 minutes = elapsedMs / 60000;
+        qint64 seconds = (elapsedMs % 60000) / 1000;
+        qint64 ms = elapsedMs % 1000;
+        QString durationString;
+        if (minutes > 0) {
+            durationString = QString("%1m%2.%3s").arg(minutes).arg(seconds, 2, 10, QChar('0')).arg(ms, 3, 10, QChar('0'));
+        } else if (seconds > 0) {
+            durationString = QString("%1.%2s").arg(seconds).arg(ms, 3, 10, QChar('0'));
+        } else {
+            durationString = QString("%1ms").arg(ms);
+        }
+        emit appendLog(QString("All files downloaded successfully in %1").arg(durationString));
+
         // Show user
         emit clearProgressBar();
         emit appendLog("All files downloaded successfully");

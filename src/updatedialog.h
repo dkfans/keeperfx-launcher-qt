@@ -5,6 +5,7 @@
 #include <QScrollBar>
 #include <QDir>
 #include <QNetworkAccessManager>
+#include <QElapsedTimer>
 
 #include "kfxversion.h"
 #include "savefile.h"
@@ -69,4 +70,6 @@ private:
     QString originalTitleText;
 
     void backupSaves(QList<SaveFile *> saveFiles);
+
+    QElapsedTimer downloadTimer;
 };
