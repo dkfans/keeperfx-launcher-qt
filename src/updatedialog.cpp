@@ -131,8 +131,12 @@ void UpdateDialog::onAppendLog(const QString &string)
         vScrollBar->setValue(vScrollBar->maximum());
     }
 
-    // Force redraw
-    //QApplication::processEvents();
+    // Force redraw at most once every 50 ms
+    static QElapsedTimer processEventsTimer;
+    if (!processEventsTimer.isValid() || processEventsTimer.elapsed() >= 50) {
+        processEventsTimer.restart();
+        QApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
+    }
 }
 
 void UpdateDialog::updateProgressBar(qint64 bytesReceived, qint64 bytesTotal)
