@@ -20,6 +20,7 @@
 #include <QThreadPool>
 #include <QTimer>
 #include <QElapsedTimer>
+#include <QHttp2Configuration>
 
 #include <algorithm>
 #include <zlib.h>
@@ -131,7 +132,7 @@ void UpdateDialog::onAppendLog(const QString &string)
     }
 
     // Force redraw
-    QApplication::processEvents();
+    //QApplication::processEvents();
 }
 
 void UpdateDialog::updateProgressBar(qint64 bytesReceived, qint64 bytesTotal)
@@ -599,14 +600,22 @@ void UpdateDialog::downloadFiles(const QString &baseUrl)
 
 void UpdateDialog::startNextDownloads()
 {
+
     while (!downloadAborted && activeDownloads < MAX_CONCURRENT_DOWNLOADS && !downloadQueue.isEmpty()) {
         QString filePath = downloadQueue.takeFirst();
         activeDownloads++;
 
+        // Setup request
         QUrl url(downloadBaseUrl + filePath);
         QNetworkRequest request(url);
-        request.setAttribute(QNetworkRequest::Http2AllowedAttribute, true);
 
+        // HTTP2
+        request.setAttribute(QNetworkRequest::Http2AllowedAttribute, true);
+        QHttp2Configuration http2Config = request.http2Configuration();
+        http2Config.setMaxFrameSize(65536);
+        request.setHttp2Configuration(http2Config);
+
+        // Do request
         QNetworkReply *reply = networkManager->get(request);
         connect(reply, &QNetworkReply::finished, this, [this, reply, filePath]() {
             activeDownloads--;
