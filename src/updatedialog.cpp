@@ -663,6 +663,8 @@ void UpdateDialog::startNextDownloads()
 
             emit appendLog(QString("Downloaded: %1").arg(filePath));
             emit fileDownloadProgress();
+
+            // Start the next downloads
             startNextDownloads();
         });
     }
