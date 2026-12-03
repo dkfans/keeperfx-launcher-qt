@@ -3,6 +3,7 @@
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QLocale>
+#include <QRegularExpression>
 #include <QScreen>
 #include <QSettings>
 #include <QWidget>
@@ -160,6 +161,39 @@ void Settings::setLauncherSetting(QAnyStringView key, const QVariant &value)
     launcherSettings->setValue(key, value);
 }
 
+// Translates INGAME_RES the same way as the game does. The first valid entry decides the display mode.
+bool Settings::translateLegacyResolutions(const QString &ingameRes, QString &displayMode, QString &resolutions)
+{
+    static const QRegularExpression regex("^(\\d+)x(\\d+)([xw])\\d+");
+    QStringList resolutionList;
+    displayMode.clear();
+
+    for (const QString &entry : ingameRes.split(' ', Qt::SkipEmptyParts)) {
+        QString mode, resolution = "DESKTOP";
+
+        if (entry.startsWith("ALL", Qt::CaseInsensitive)) {
+            mode = "SPAN_ALL";
+        } else if (entry.startsWith("DESKTOP", Qt::CaseInsensitive)) {
+            mode = "BORDERLESS";
+        } else {
+            QRegularExpressionMatch match = regex.match(entry);
+            if (match.hasMatch() == false) {
+                continue;
+            }
+            mode = match.captured(3) == "w" ? "WINDOWED" : "FULLSCREEN";
+            resolution = match.captured(1) + "x" + match.captured(2);
+        }
+
+        if (displayMode.isEmpty()) {
+            displayMode = mode;
+        }
+        resolutionList << resolution;
+    }
+
+    resolutions = resolutionList.join(" ");
+    return resolutionList.isEmpty() == false;
+}
+
 QFile Settings::getKfxConfigFile()
 {
     return QFile(kfxSettings->fileName());
@@ -206,6 +240,20 @@ void Settings::copyMissingSettings(QSettings *fromSettingsFile, QSettings *toSet
     if (fromSettingsFile->allKeys().isEmpty()) {
         qDebug() << "New settings file not loaded. File not found or it contains no keys";
         return;
+    }
+
+    // DISPLAY_MODE and RESOLUTION replace INGAME_RES and FRONTEND_RES
+    // This must happen before the defaults are copied, because the game ignores INGAME_RES when one of the new keys is set
+    if (fromSettingsFile->contains("DISPLAY_MODE") || fromSettingsFile->contains("RESOLUTION")) {
+        QString displayMode, resolutions;
+        if (!toSettingsFile->contains("DISPLAY_MODE") && !toSettingsFile->contains("RESOLUTION")
+            && translateLegacyResolutions(toSettingsFile->value("INGAME_RES").toString(), displayMode, resolutions)) {
+            toSettingsFile->setValue("DISPLAY_MODE", displayMode);
+            toSettingsFile->setValue("RESOLUTION", resolutions);
+            qDebug() << "Translated INGAME_RES to:" << displayMode << resolutions;
+        }
+        toSettingsFile->remove("INGAME_RES");
+        toSettingsFile->remove("FRONTEND_RES");
     }
 
     // Loop through all keys in the new settings file default 'keeperfx.cfg'
