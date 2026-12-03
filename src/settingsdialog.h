@@ -51,6 +51,12 @@ private:
     void showCustomResolutionDialog(QComboBox *sourceCombo);
     void addCustomResolution(int width, int height, QComboBox *sourceCombo);
 
+    void setupDisplaySettings();
+    void loadDisplaySettings();
+    void saveDisplaySettings();
+    void addResolutionToList(const QString &resolution);
+    void moveSelectedResolution(int offset);
+
     void switchContainerLayout(QWidget *container, bool useHorizontal);
 
 };

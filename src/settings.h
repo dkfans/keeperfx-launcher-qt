@@ -14,6 +14,8 @@ public:
     static QVariant getLauncherSetting(QAnyStringView key);
     static void setLauncherSetting(QAnyStringView key, const QVariant &value);
 
+    static bool translateLegacyResolutions(const QString &ingameRes, QString &displayMode, QString &resolutions);
+
     static QFile getKfxConfigFile();
 
     static void load();
