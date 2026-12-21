@@ -223,6 +223,33 @@ SettingsDialog::SettingsDialog(QWidget *parent)
         ui->checkBoxEnableTagModeToggle->setDisabled(true);
     }
 
+    if(KfxVersion::hasFunctionality("new_display_mode")){
+        for (QWidget *child : ui->resolutionFrame2->findChildren<QWidget *>()) {
+            child->setVisible(false);
+            child->setProperty("forceHidden", true);
+        }
+        ui->labelDisplayMode->setVisible(false);
+        ui->labelDisplayMode->setProperty("forceHidden", true);
+        ui->comboBoxDisplayMode1->setVisible(false);
+        ui->comboBoxDisplayMode1->setProperty("forceHidden", true);
+        ui->comboBoxDisplayMode2->setVisible(false);
+        ui->comboBoxDisplayMode2->setProperty("forceHidden", true);
+        ui->comboBoxDisplayMode3->setVisible(false);
+        ui->comboBoxDisplayMode3->setProperty("forceHidden", true);
+        if (auto *layout = qobject_cast<QGridLayout *>(ui->resolutionFrame1->layout())) {
+            const int last_col = layout->columnCount() - 1;
+            layout->setColumnStretch(last_col, 0);
+            layout->setColumnMinimumWidth(last_col, 0); // ensure no leftover min width
+        }
+        ui->comboBoxDisplayModeNew->addItem(tr("Fullscreen", "Display Mode Dropdown"), "FULLSCREEN");
+        ui->comboBoxDisplayModeNew->addItem(tr("Windowed", "Display Mode Dropdown"), "WINDOWED");
+        ui->comboBoxDisplayModeNew->addItem(tr("Borderless", "Display Mode Dropdown"), "BORDERLESS");
+        ui->comboBoxDisplayModeNew->addItem(tr("One window across every monitor", "Display Mode Dropdown"), "SPAN_ALL");
+    } else {
+        ui->labelDisplayModeNew->setHidden(true);
+        ui->comboBoxDisplayModeNew->setHidden(true);
+    }
+
     // Launcher language dropdown
     ui->comboBoxLauncherLanguage->addItem("English", "en"); // English
     ui->comboBoxLauncherLanguage->addItem("Deutsch", "de");     // German
@@ -453,6 +480,21 @@ SettingsDialog::SettingsDialog(QWidget *parent)
             ui->lineEditMatchmakingServer->setText(MATCHMAKING_DEFAULT_SERVER);
         }
     });
+
+    // Connect the display mode to the resolution dropdowns
+    if(KfxVersion::hasFunctionality("new_display_mode")){
+        connect(ui->comboBoxDisplayModeNew, &QComboBox::currentIndexChanged, this, [this]() {
+            QString currentItem = ui->comboBoxDisplayModeNew->currentData().toString();
+            bool resolutionDropdownAvailable = (currentItem != "BORDERLESS" && currentItem != "SPAN_ALL");
+            ui->labelResolution->setEnabled(resolutionDropdownAvailable);
+            ui->labelResolution_3->setEnabled(resolutionDropdownAvailable);
+            ui->labelResolution_4->setEnabled(resolutionDropdownAvailable);
+            ui->labelResolution_5->setEnabled(resolutionDropdownAvailable);
+            ui->comboBoxResolution1->setEnabled(resolutionDropdownAvailable);
+            ui->comboBoxResolution2->setEnabled(resolutionDropdownAvailable);
+            ui->comboBoxResolution3->setEnabled(resolutionDropdownAvailable);
+        });
+    }
 
     // Add handler to remember when a setting has changed
     // This should be executed at the end when the widgets and their contents are final
@@ -735,138 +777,201 @@ void SettingsDialog::loadSettings()
     ui->comboBoxResizeMovies->setCurrentIndex(
         ui->comboBoxResizeMovies->findData(resizeMoviesString));
 
-    // Loop trough the in-game resolutions
-    int resolutionIndex = 0;
-    for (const QString &resolutionString : Settings::getKfxSetting("INGAME_RES").toString().trimmed().split(" "))
-    {
-        // Vars
-        QString res, mode;
+    if(KfxVersion::hasFunctionality("new_display_mode")){
 
-        // Check for DESKTOP and DESKTOP_FULL
-        if (resolutionString == "DESKTOP" || resolutionString == "DESKTOP_FULL") {
-            res = "MATCH_DESKTOP";
-            if (resolutionString == "DESKTOP") {
-                mode = "w32";
-            } else if (resolutionString == "DESKTOP_FULL") {
-                mode = "x32";
+        QString currentDisplayMode = Settings::getKfxSetting("DISPLAY_MODE").toString();
+
+        ui->comboBoxDisplayModeNew->setCurrentIndex(ui->comboBoxDisplayModeNew->findData(currentDisplayMode));
+
+        bool resolutionDropdownAvailable = (currentDisplayMode != "BORDERLESS" && currentDisplayMode != "SPAN_ALL");
+        ui->labelResolution->setEnabled(resolutionDropdownAvailable);
+        ui->labelResolution_3->setEnabled(resolutionDropdownAvailable);
+        ui->labelResolution_4->setEnabled(resolutionDropdownAvailable);
+        ui->labelResolution_5->setEnabled(resolutionDropdownAvailable);
+        ui->comboBoxResolution1->setEnabled(resolutionDropdownAvailable);
+        ui->comboBoxResolution2->setEnabled(resolutionDropdownAvailable);
+        ui->comboBoxResolution3->setEnabled(resolutionDropdownAvailable);
+
+        int resolutionIndex = 0;
+        for (const QString &resolutionString : Settings::getKfxSetting("RESOLUTION").toString().trimmed().split(" "))
+        {
+
+            // Select combobox widget
+            QComboBox *resolutionComboBox;
+            switch (resolutionIndex) {
+                case 0:
+                    resolutionComboBox = ui->comboBoxResolution1;
+                    break;
+                case 1:
+                    resolutionComboBox = ui->comboBoxResolution2;
+                    break;
+                case 2:
+                    resolutionComboBox = ui->comboBoxResolution3;
+                    break;
             }
-        } else {
 
-            // Use regex to split res and mode
-            QRegularExpressionMatch match = QRegularExpression("(x32|w32)$").match(resolutionString);
-            if (match.hasMatch() == false) {
-                qWarning() << "Invalid resolution in 'keeperfx.cfg':" << resolutionString;
-                resolutionIndex++;
-                continue;
+            if(resolutionString.toLower().contains("x")) {
+
+                // Split width and height
+                QStringList sizes = resolutionString.toLower().split("x");
+                int width = sizes[0].toInt();
+                int height = sizes[1].toInt();
+
+                // Add missing custom resolutions
+                if (resolutionComboBox->findData(resolutionString) == -1) {
+                    addCustomResolution(width, height, nullptr);
+                }
             }
 
-            // Get vars based on matches
-            res = resolutionString.left(match.capturedStart(1)); // Part before x32/w32
-            mode = match.captured(1);
-        }
+            if(resolutionString.toUpper() == "DESKTOP") {
+                resolutionComboBox->setCurrentIndex(resolutionComboBox->findData("MATCH_DESKTOP"));
+            } else {
+                resolutionComboBox->setCurrentIndex(resolutionComboBox->findData(resolutionString));
+            }
 
-        // Select combobox widgets
-        QComboBox *resolutionComboBox;
-        QComboBox *displayModeComboBox;
-        switch (resolutionIndex) {
-            case 0:
-                resolutionComboBox = ui->comboBoxResolution1;
-                displayModeComboBox = ui->comboBoxDisplayMode1;
+            resolutionIndex++;
+
+            if(resolutionIndex >= 3) {
                 break;
-            case 1:
-                resolutionComboBox = ui->comboBoxResolution2;
-                displayModeComboBox = ui->comboBoxDisplayMode2;
-                break;
-            case 2:
-                resolutionComboBox = ui->comboBoxResolution3;
-                displayModeComboBox = ui->comboBoxDisplayMode3;
-                break;
-        }
-
-        if(res.toLower().contains("x")) {
-
-            // Split width and height
-            QStringList sizes = res.toLower().split("x");
-            int width = sizes[0].toInt();
-            int height = sizes[1].toInt();
-
-            // Add missing custom resolutions
-            if (resolutionComboBox->findData(res) == -1) {
-                addCustomResolution(width, height, nullptr);
             }
         }
 
-        resolutionComboBox->setCurrentIndex(resolutionComboBox->findData(res));
-        displayModeComboBox->setCurrentIndex(displayModeComboBox->findData(mode));
-        resolutionComboBox->setProperty("previousIndex", resolutionComboBox->currentIndex());
+    } else {
 
-        resolutionIndex++;
-    }
+        // Loop trough the in-game resolutions
+        int resolutionIndex = 0;
+        for (const QString &resolutionString : Settings::getKfxSetting("INGAME_RES").toString().trimmed().split(" "))
+        {
+            // Vars
+            QString res, mode;
 
-    // Loop trough the front end resolutions
-    resolutionIndex = 0;
-    for (const QString &resolutionString : Settings::getKfxSetting("FRONTEND_RES").toString().trimmed().split(" ")) {
-        // Vars
-        QString res, mode;
+            // Check for DESKTOP and DESKTOP_FULL
+            if (resolutionString == "DESKTOP" || resolutionString == "DESKTOP_FULL") {
+                res = "MATCH_DESKTOP";
+                if (resolutionString == "DESKTOP") {
+                    mode = "w32";
+                } else if (resolutionString == "DESKTOP_FULL") {
+                    mode = "x32";
+                }
+            } else {
 
-        // Check for DESKTOP and DESKTOP_FULL
-        if (resolutionString == "DESKTOP" || resolutionString == "DESKTOP_FULL") {
-            res = "MATCH_DESKTOP";
-            if (resolutionString == "DESKTOP") {
-                mode = "w32";
-            } else if (resolutionString == "DESKTOP_FULL") {
-                mode = "x32";
+                // Use regex to split res and mode
+                QRegularExpressionMatch match = QRegularExpression("(x32|w32)$").match(resolutionString);
+                if (match.hasMatch() == false) {
+                    qWarning() << "Invalid resolution in 'keeperfx.cfg':" << resolutionString;
+                    resolutionIndex++;
+                    continue;
+                }
+
+                // Get vars based on matches
+                res = resolutionString.left(match.capturedStart(1)); // Part before x32/w32
+                mode = match.captured(1);
             }
-        } else {
-            // Use regex to split res and mode
-            QRegularExpressionMatch match = QRegularExpression("(x32|w32)$").match(resolutionString);
-            if (match.hasMatch() == false) {
-                qWarning() << "Invalid resolution in 'keeperfx.cfg':" << resolutionString;
-                resolutionIndex++;
-                continue;
+
+            // Select combobox widgets
+            QComboBox *resolutionComboBox;
+            QComboBox *displayModeComboBox;
+            switch (resolutionIndex) {
+                case 0:
+                    resolutionComboBox = ui->comboBoxResolution1;
+                    displayModeComboBox = ui->comboBoxDisplayMode1;
+                    break;
+                case 1:
+                    resolutionComboBox = ui->comboBoxResolution2;
+                    displayModeComboBox = ui->comboBoxDisplayMode2;
+                    break;
+                case 2:
+                    resolutionComboBox = ui->comboBoxResolution3;
+                    displayModeComboBox = ui->comboBoxDisplayMode3;
+                    break;
             }
 
-            // Get vars based on matches
-            res = resolutionString.left(match.capturedStart(1)); // Part before x32/w32
-            mode = match.captured(1);
+            if(res.toLower().contains("x")) {
+
+                // Split width and height
+                QStringList sizes = res.toLower().split("x");
+                int width = sizes[0].toInt();
+                int height = sizes[1].toInt();
+
+                // Add missing custom resolutions
+                if (resolutionComboBox->findData(res) == -1) {
+                    addCustomResolution(width, height, nullptr);
+                }
+            }
+
+            resolutionComboBox->setCurrentIndex(resolutionComboBox->findData(res));
+            displayModeComboBox->setCurrentIndex(displayModeComboBox->findData(mode));
+            resolutionComboBox->setProperty("previousIndex", resolutionComboBox->currentIndex());
+
+            resolutionIndex++;
         }
 
-        // Select combobox widgets
-        QComboBox *resolutionComboBox;
-        QComboBox *displayModeComboBox;
-        switch (resolutionIndex) {
-            case 0:
-                resolutionComboBox = ui->comboBoxResolution1_2;
-                displayModeComboBox = ui->comboBoxDisplayMode1_2;
-                break;
-            case 1:
-                resolutionComboBox = ui->comboBoxResolution2_2;
-                displayModeComboBox = ui->comboBoxDisplayMode2_2;
-                break;
-            case 2:
-                resolutionComboBox = ui->comboBoxResolution3_2;
-                displayModeComboBox = ui->comboBoxDisplayMode3_2;
-                break;
-        }
+        // Loop trough the front end resolutions
+        resolutionIndex = 0;
+        for (const QString &resolutionString : Settings::getKfxSetting("FRONTEND_RES").toString().trimmed().split(" ")) {
+            // Vars
+            QString res, mode;
 
-        if(res.toLower().contains("x")) {
+            // Check for DESKTOP and DESKTOP_FULL
+            if (resolutionString == "DESKTOP" || resolutionString == "DESKTOP_FULL") {
+                res = "MATCH_DESKTOP";
+                if (resolutionString == "DESKTOP") {
+                    mode = "w32";
+                } else if (resolutionString == "DESKTOP_FULL") {
+                    mode = "x32";
+                }
+            } else {
+                // Use regex to split res and mode
+                QRegularExpressionMatch match = QRegularExpression("(x32|w32)$").match(resolutionString);
+                if (match.hasMatch() == false) {
+                    qWarning() << "Invalid resolution in 'keeperfx.cfg':" << resolutionString;
+                    resolutionIndex++;
+                    continue;
+                }
 
-            // Split width and height
-            QStringList sizes = res.toLower().split("x");
-            int width = sizes[0].toInt();
-            int height = sizes[1].toInt();
-
-            // Add missing custom resolutions
-            if (resolutionComboBox->findData(res) == -1) {
-                addCustomResolution(width, height, nullptr);
+                // Get vars based on matches
+                res = resolutionString.left(match.capturedStart(1)); // Part before x32/w32
+                mode = match.captured(1);
             }
+
+            // Select combobox widgets
+            QComboBox *resolutionComboBox;
+            QComboBox *displayModeComboBox;
+            switch (resolutionIndex) {
+                case 0:
+                    resolutionComboBox = ui->comboBoxResolution1_2;
+                    displayModeComboBox = ui->comboBoxDisplayMode1_2;
+                    break;
+                case 1:
+                    resolutionComboBox = ui->comboBoxResolution2_2;
+                    displayModeComboBox = ui->comboBoxDisplayMode2_2;
+                    break;
+                case 2:
+                    resolutionComboBox = ui->comboBoxResolution3_2;
+                    displayModeComboBox = ui->comboBoxDisplayMode3_2;
+                    break;
+            }
+
+            if(res.toLower().contains("x")) {
+
+                // Split width and height
+                QStringList sizes = res.toLower().split("x");
+                int width = sizes[0].toInt();
+                int height = sizes[1].toInt();
+
+                // Add missing custom resolutions
+                if (resolutionComboBox->findData(res) == -1) {
+                    addCustomResolution(width, height, nullptr);
+                }
+            }
+
+            resolutionComboBox->setCurrentIndex(resolutionComboBox->findData(res));
+            displayModeComboBox->setCurrentIndex(displayModeComboBox->findData(mode));
+            resolutionComboBox->setProperty("previousIndex", resolutionComboBox->currentIndex());
+
+            resolutionIndex++;
         }
 
-        resolutionComboBox->setCurrentIndex(resolutionComboBox->findData(res));
-        displayModeComboBox->setCurrentIndex(displayModeComboBox->findData(mode));
-        resolutionComboBox->setProperty("previousIndex", resolutionComboBox->currentIndex());
-
-        resolutionIndex++;
     }
 
     ui->lineEditCreatureFlowerSize->setText(Settings::getKfxSetting("CREATURE_STATUS_SIZE").toString());
@@ -1134,87 +1239,125 @@ void SettingsDialog::saveSettings()
     Settings::setKfxSetting("DISPLAY_NUMBER", popupComboBoxMonitorDisplay->currentData().toString());
     Settings::setKfxSetting("RESIZE_MOVIES", ui->comboBoxResizeMovies->currentData().toString());
 
-    // Save the in-game resolutions
-    QString resolutionString = "";
-    for (int i = 0; i < 3; i++) {
-        // Get vars
-        QString res, mode;
-        switch (i) {
-        case 0:
-            res = ui->comboBoxResolution1->currentData().toString();
-            mode = ui->comboBoxDisplayMode1->currentData().toString();
-            break;
-        case 1:
-            res = ui->comboBoxResolution2->currentData().toString();
-            mode = ui->comboBoxDisplayMode2->currentData().toString();
-            break;
-        case 2:
-            res = ui->comboBoxResolution3->currentData().toString();
-            mode = ui->comboBoxDisplayMode3->currentData().toString();
-            break;
-        }
 
-        // Check if user wants to match their desktop size
-        if (res == "MATCH_DESKTOP") {
-            resolutionString += "DESKTOP";
 
-            // Check for fullscreen
-            if (mode == "x32") {
-                resolutionString += "_FULL";
+    if(KfxVersion::hasFunctionality("new_display_mode")){
+
+        Settings::setKfxSetting("DISPLAY_MODE", ui->comboBoxDisplayModeNew->currentData().toString());
+
+        // Save the in-game resolutions
+        QStringList resolutionStrings;
+        for (int i = 0; i < 3; i++) {
+            // Get vars
+            QString res, mode;
+            switch (i) {
+                case 0:
+                    res = ui->comboBoxResolution1->currentData().toString();
+                    break;
+                case 1:
+                    res = ui->comboBoxResolution2->currentData().toString();
+                    break;
+                case 2:
+                    res = ui->comboBoxResolution3->currentData().toString();
+                    break;
             }
-        } else {
-            // Add absolute resoltion size
-            resolutionString += res;
-            resolutionString += mode;
-        }
 
-        // Add spaces in between
-        if (i != 2) {
-            resolutionString += " ";
-        }
-    }
-    Settings::setKfxSetting("INGAME_RES", resolutionString);
-
-    // Save the front end resolutions
-    resolutionString = "";
-    for (int i = 0; i < 3; i++) {
-        // Get vars
-        QString res, mode;
-        switch (i) {
-        case 0:
-            res = ui->comboBoxResolution1_2->currentData().toString();
-            mode = ui->comboBoxDisplayMode1_2->currentData().toString();
-            break;
-        case 1:
-            res = ui->comboBoxResolution2_2->currentData().toString();
-            mode = ui->comboBoxDisplayMode2_2->currentData().toString();
-            break;
-        case 2:
-            res = ui->comboBoxResolution3_2->currentData().toString();
-            mode = ui->comboBoxDisplayMode3_2->currentData().toString();
-            break;
-        }
-
-        // Check if user wants to match their desktop size
-        if (res == "MATCH_DESKTOP") {
-            resolutionString += "DESKTOP";
-
-            // Check for fullscreen
-            if (mode == "x32") {
-                resolutionString += "_FULL";
+            // Check if user wants to match their desktop size
+            if (res.contains("DESKTOP")) {
+                resolutionStrings += "DESKTOP";
+                continue;
             }
-        } else {
-            // Add absolute resoltion size
-            resolutionString += res;
-            resolutionString += mode;
+
+            resolutionStrings += res;
         }
 
-        // Add spaces in between
-        if (i != 2) {
-            resolutionString += " ";
+        Settings::setKfxSetting("RESOLUTION", resolutionStrings.join(" "));
+
+    } else {
+
+        // Save the in-game resolutions
+        QString resolutionString = "";
+        for (int i = 0; i < 3; i++) {
+            // Get vars
+            QString res, mode;
+            switch (i) {
+            case 0:
+                res = ui->comboBoxResolution1->currentData().toString();
+                mode = ui->comboBoxDisplayMode1->currentData().toString();
+                break;
+            case 1:
+                res = ui->comboBoxResolution2->currentData().toString();
+                mode = ui->comboBoxDisplayMode2->currentData().toString();
+                break;
+            case 2:
+                res = ui->comboBoxResolution3->currentData().toString();
+                mode = ui->comboBoxDisplayMode3->currentData().toString();
+                break;
+            }
+
+            // Check if user wants to match their desktop size
+            if (res == "MATCH_DESKTOP") {
+                resolutionString += "DESKTOP";
+
+                // Check for fullscreen
+                if (mode == "x32") {
+                    resolutionString += "_FULL";
+                }
+            } else {
+                // Add absolute resoltion size
+                resolutionString += res;
+                resolutionString += mode;
+            }
+
+            // Add spaces in between
+            if (i != 2) {
+                resolutionString += " ";
+            }
         }
+        Settings::setKfxSetting("INGAME_RES", resolutionString);
+
+        // Save the front end resolutions
+        resolutionString = "";
+        for (int i = 0; i < 3; i++) {
+            // Get vars
+            QString res, mode;
+            switch (i) {
+            case 0:
+                res = ui->comboBoxResolution1_2->currentData().toString();
+                mode = ui->comboBoxDisplayMode1_2->currentData().toString();
+                break;
+            case 1:
+                res = ui->comboBoxResolution2_2->currentData().toString();
+                mode = ui->comboBoxDisplayMode2_2->currentData().toString();
+                break;
+            case 2:
+                res = ui->comboBoxResolution3_2->currentData().toString();
+                mode = ui->comboBoxDisplayMode3_2->currentData().toString();
+                break;
+            }
+
+            // Check if user wants to match their desktop size
+            if (res == "MATCH_DESKTOP") {
+                resolutionString += "DESKTOP";
+
+                // Check for fullscreen
+                if (mode == "x32") {
+                    resolutionString += "_FULL";
+                }
+            } else {
+                // Add absolute resoltion size
+                resolutionString += res;
+                resolutionString += mode;
+            }
+
+            // Add spaces in between
+            if (i != 2) {
+                resolutionString += " ";
+            }
+        }
+        Settings::setKfxSetting("FRONTEND_RES", resolutionString);
+
     }
-    Settings::setKfxSetting("FRONTEND_RES", resolutionString);
 
     Settings::setKfxSetting("CREATURE_STATUS_SIZE", ui->lineEditCreatureFlowerSize->text());
     Settings::setKfxSetting("LINE_BOX_SIZE", ui->lineEditLineBoxSize->text());
@@ -1807,6 +1950,11 @@ void SettingsDialog::switchContainerLayout(QWidget *container, bool useHorizonta
     for (QWidget *widget : widgets) {
 
         newLayout->addWidget(widget);
+
+        if (widget->property("forceHidden").toBool()) {
+            widget->setVisible(false);
+            continue;
+        }
 
         if (useHorizontal) {
             widget->setVisible(true);

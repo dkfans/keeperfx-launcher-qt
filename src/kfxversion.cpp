@@ -45,6 +45,7 @@ const QMap<QString, QPair<QString, QString>> KfxVersion::versionFunctionaltyMap 
     {"viewport_mode",                           {"",      "1.4.0.5391"}},
     {"map_fade_animation",                      {"",      "1.4.0.5415"}},
     {"replays",                                 {"",      "1.4.0.5464"}},
+    {"new_display_mode",                        {"",      "1.4.0.5652"}}, // TODO
 
 
 

@@ -42,4 +42,6 @@ private:
     static void copyMissingDefaultSettings();
     static void copyMissingAlphaSettings();
     static void copyMissingLauncherSettings();
+
+    static bool translateLegacyResolutions(const QString &ingameRes, QString &displayMode, QString &resolutions);
 };
