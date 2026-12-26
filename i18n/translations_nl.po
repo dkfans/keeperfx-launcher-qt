@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-06 21:16+0200\n"
-"PO-Revision-Date: 2026-10-06 21:20+0200\n"
+"POT-Creation-Date: 2026-12-26 21:37+0100\n"
+"PO-Revision-Date: 2026-12-26 21:42+0100\n"
 "Last-Translator: Yani <yani@keeperfx.net>\n"
 "Language-Team: Dutch <http://translate.keeperfx.net/projects/keeperfx/"
 "launcher/nl/>\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #: Qt default
 msgid "OK"
@@ -270,6 +270,18 @@ msgstr ""
 "Als je een savefile hebt dat ons meer informatie kan geven kan je deze hier "
 "toevoegen."
 
+msgctxt "CrashDialog|Checkbox"
+msgid "Include a replay of the game up to the crash"
+msgstr "Replay van het spel tot aan de crash bijvoegen"
+
+msgctxt "CrashDialog|Checkbox"
+msgid ""
+"Include crash dump (helps us find the cause, but can contain your OS "
+"username or file paths)"
+msgstr ""
+"Crashdump bijvoegen (helpt ons de oorzaak te vinden, maar kan je OS-"
+"gebruikersnaam of bestandspaden bevatten)"
+
 msgctxt "CrashDialog|Input box title"
 msgid "Contact Information (Optional)"
 msgstr "Contact informatie (Optioneel)"
@@ -301,6 +313,14 @@ msgstr "Geen savefiles gevonden"
 msgctxt "CrashDialog|Default Savefile"
 msgid "None"
 msgstr "Geen"
+
+msgctxt "CrashDialog|Checkbox"
+msgid "No crash dump was written"
+msgstr "Er is geen crashdump weggeschreven"
+
+msgctxt "CrashDialog|Checkbox"
+msgid "No replay was being recorded"
+msgstr "Er werd geen replay opgenomen"
 
 msgctxt "CrashDialog|MessageBox Title"
 msgid "Crash Report"
@@ -1684,6 +1704,22 @@ msgctxt "SettingsDialog|Default Tag Mode Dropdown"
 msgid "Remember Last"
 msgstr "Laatste onthouden"
 
+msgctxt "SettingsDialog|Display Mode Dropdown"
+msgid "Fullscreen"
+msgstr "Volledig scherm"
+
+msgctxt "SettingsDialog|Display Mode Dropdown"
+msgid "Windowed"
+msgstr "Venster"
+
+msgctxt "SettingsDialog|Display Mode Dropdown"
+msgid "Borderless"
+msgstr "Randloos"
+
+msgctxt "SettingsDialog|Display Mode Dropdown"
+msgid "One window across every monitor"
+msgstr "Eén venster over alle beeldschermen"
+
 msgctxt "SettingsDialog|Play Button Theme Dropdown"
 msgid "Qt Fusion Dark"
 msgstr "Qt Fusion Dark"
@@ -1719,14 +1755,6 @@ msgstr "Automatisch"
 msgctxt "SettingsDialog|Resolution Dropdown"
 msgid "Custom..."
 msgstr "Anders..."
-
-msgctxt "SettingsDialog|Display Mode Dropdown"
-msgid "Fullscreen"
-msgstr "Volledig scherm"
-
-msgctxt "SettingsDialog|Display Mode Dropdown"
-msgid "Windowed"
-msgstr "Venster"
 
 msgctxt "SettingsDialog|Atmosphere Frequency Dropdown"
 msgid "Low"
@@ -1990,6 +2018,21 @@ msgstr "Mislukt om tijdelijke map te maken"
 msgctxt "UpdateDialog|Progress bar"
 msgid "Downloading: %p%"
 msgstr "Downloaden: %p%"
+
+#, qt-format
+msgctxt "UpdateDialog|Failure Message"
+msgid "Failed to download file: %1 (%2)"
+msgstr "Bestand downloaden mislukt: %1 (%2)"
+
+#, qt-format
+msgctxt "UpdateDialog|Failure Message"
+msgid "Failed to open file for writing: %1"
+msgstr "Bestand kon niet worden geopend om te schrijven: %1"
+
+#, qt-format
+msgctxt "UpdateDialog|Failure Message"
+msgid "Failed to write file: %1"
+msgstr "Schrijven van bestand mislukt: %1"
 
 msgctxt "UpdateDialog|Failure Message"
 msgid "The temporary directory does not exist"
@@ -2420,16 +2463,6 @@ msgstr ""
 #~ msgid "Failed to write: %1"
 #~ msgstr "Schrijven mislukt: %1"
 
-#, qt-format
-#~ msgctxt "UpdateDialog|Log Message (%1=filepath)"
-#~ msgid "Failed to open file for writing: %1"
-#~ msgstr "Bestand kon niet worden geopend: %1"
-
-#, qt-format
-#~ msgctxt "UpdateDialog|Log Message (%1=filepath,%2=error message)"
-#~ msgid "Failed to download: %1 -> %2"
-#~ msgstr "Download mislukt: %1 -> %2"
-
 #~ msgctxt "UpdateDialog|Log Message"
 #~ msgid "All files downloaded successfully"
 #~ msgstr "Alle bestanden succesvol gedownload"
@@ -2603,9 +2636,6 @@ msgstr ""
 
 #~ msgid "Extracting"
 #~ msgstr "Uitpakken"
-
-#~ msgid "Failed to write file"
-#~ msgstr "Schrijven van bestand mislukt"
 
 #~ msgid "Your crash report has been successfully submitted!"
 #~ msgstr "Je crashrapport is succesvol ingediend!"

@@ -36,7 +36,7 @@ hold out on adding them until the game also supports the language.
 | Language              | Code     | Completed | Done/Total     | Translator(s)
 |-----------------------|----------|-----------|----------------|--------------
 | English               | EN       | 100%      | Base           | [Yani](https://github.com/yani)
-| Dutch                 | NL       | 97.8%     | 403/412        | [Yani](https://github.com/yani)
+| Dutch                 | NL       | 100%      | 412/412        | [Yani](https://github.com/yani)
 | Italian               | IT       | 97.8%     | 403/412        | [kammerer](https://github.com/Kammerer001)
 | French                | FR       | 80.1%     | 330/412        | AncientWay, [Thorgal](https://github.com/Thorgal93)
 | Spanish               | ES       | 85.2%     | 351/412        | [Alniarez](https://github.com/alniarez)
