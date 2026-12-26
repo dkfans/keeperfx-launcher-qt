@@ -730,7 +730,7 @@ Note: This is not a percentage</string>
                  <item row="0" column="0">
                   <widget class="QLabel" name="labelDisplayModeNew">
                    <property name="text">
-                    <string>Display mode</string>
+                    <string comment="Dropdown Title Label">Display mode</string>
                    </property>
                   </widget>
                  </item>

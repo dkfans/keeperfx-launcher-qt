@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 09:04+0100\n"
+"POT-Creation-Date: 2026-12-26 21:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1527,6 +1527,22 @@ msgctxt "SettingsDialog|Default Tag Mode Dropdown"
 msgid "Remember Last"
 msgstr ""
 
+msgctxt "SettingsDialog|Display Mode Dropdown"
+msgid "Fullscreen"
+msgstr ""
+
+msgctxt "SettingsDialog|Display Mode Dropdown"
+msgid "Windowed"
+msgstr ""
+
+msgctxt "SettingsDialog|Display Mode Dropdown"
+msgid "Borderless"
+msgstr ""
+
+msgctxt "SettingsDialog|Display Mode Dropdown"
+msgid "One window across every monitor"
+msgstr ""
+
 msgctxt "SettingsDialog|Play Button Theme Dropdown"
 msgid "Qt Fusion Dark"
 msgstr ""
@@ -1561,14 +1577,6 @@ msgstr ""
 
 msgctxt "SettingsDialog|Resolution Dropdown"
 msgid "Custom..."
-msgstr ""
-
-msgctxt "SettingsDialog|Display Mode Dropdown"
-msgid "Fullscreen"
-msgstr ""
-
-msgctxt "SettingsDialog|Display Mode Dropdown"
-msgid "Windowed"
 msgstr ""
 
 msgctxt "SettingsDialog|Atmosphere Frequency Dropdown"
@@ -1810,6 +1818,21 @@ msgstr ""
 
 msgctxt "UpdateDialog|Progress bar"
 msgid "Downloading: %p%"
+msgstr ""
+
+#, qt-format
+msgctxt "UpdateDialog|Failure Message"
+msgid "Failed to download file: %1 (%2)"
+msgstr ""
+
+#, qt-format
+msgctxt "UpdateDialog|Failure Message"
+msgid "Failed to open file for writing: %1"
+msgstr ""
+
+#, qt-format
+msgctxt "UpdateDialog|Failure Message"
+msgid "Failed to write file: %1"
 msgstr ""
 
 msgctxt "UpdateDialog|Failure Message"

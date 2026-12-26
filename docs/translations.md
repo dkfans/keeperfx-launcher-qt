@@ -36,22 +36,22 @@ hold out on adding them until the game also supports the language.
 | Language              | Code     | Completed | Done/Total     | Translator(s)
 |-----------------------|----------|-----------|----------------|--------------
 | English               | EN       | 100%      | Base           | [Yani](https://github.com/yani)
-| Dutch                 | NL       | 97.4%     | 405/416        | [Yani](https://github.com/yani)
-| Italian               | IT       | 97.8%     | 407/416        | [kammerer](https://github.com/Kammerer001)
-| French                | FR       | 79.8%     | 332/416        | AncientWay, [Thorgal](https://github.com/Thorgal93)
-| Spanish               | ES       | 84.9%     | 353/416        | [Alniarez](https://github.com/alniarez)
-| German                | DE       | 66.8%     | 278/416        | Aqua, Dofi
-| Polish                | PL       | 71.6%     | 298/416        | [Rusty](https://github.com/rustyspoonz)
+| Dutch                 | NL       | 97.8%     | 403/412        | [Yani](https://github.com/yani)
+| Italian               | IT       | 97.8%     | 403/412        | [kammerer](https://github.com/Kammerer001)
+| French                | FR       | 80.1%     | 330/412        | AncientWay, [Thorgal](https://github.com/Thorgal93)
+| Spanish               | ES       | 85.2%     | 351/412        | [Alniarez](https://github.com/alniarez)
+| German                | DE       | 67%       | 276/412        | Aqua, Dofi
+| Polish                | PL       | 71.8%     | 296/412        | [Rusty](https://github.com/rustyspoonz)
 | Swedish               | SV       |           |                | 
-| Japanese              | JA       | 79.8%     | 332/416        | [AdamPlenty](https://github.com/AdamPlenty)
-| Russian               | RU       | 98.8%     | 411/416        | Quuz, [kammerer](https://github.com/Kammerer001)
-| Korean                | KO       | 75%       | 312/416        | Desert
-| Chinese (Simplified)  | ZH-HANS  | 84.9%     | 353/416        | [JieLeTian](https://github.com/jieletian)
+| Japanese              | JA       | 80.1%     | 330/412        | [AdamPlenty](https://github.com/AdamPlenty)
+| Russian               | RU       | 97.8%     | 403/412        | Quuz, [kammerer](https://github.com/Kammerer001)
+| Korean                | KO       | 75.2%     | 310/412        | Desert
+| Chinese (Simplified)  | ZH-HANS  | 85.2%     | 351/412        | [JieLeTian](https://github.com/jieletian)
 | Chinese (Traditional) | ZH-HANT  |           |                | 
-| Czech                 | CS       | 84.9%     | 353/416        | Gotrek
+| Czech                 | CS       | 85.2%     | 351/412        | Gotrek
 | Latin                 | LA       |           |                | 
-| Ukrainian             | UK       | 75%       | 312/416        | Mr.Negative, Renegade_Glitch
-| Portuguese (Brazil)   | PT       | 63.9%     | 266/416        | [altiereslima](https://github.com/altiereslima)
+| Ukrainian             | UK       | 75.2%     | 310/412        | Mr.Negative, Renegade_Glitch
+| Portuguese (Brazil)   | PT       | 64.6%     | 266/412        | [altiereslima](https://github.com/altiereslima)
 
 
 
