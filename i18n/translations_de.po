@@ -7,15 +7,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-04 15:20+0200\n"
-"PO-Revision-Date: 2025-11-16 09:22+0100\n"
-"Last-Translator: \n"
+"POT-Creation-Date: 2026-12-26 21:37+0100\n"
+"PO-Revision-Date: 2026-12-28 21:46+0100\n"
+"Last-Translator: Yani <yani@keeperfx.net>\n"
 "Language-Team: \n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.7\n"
+"X-Generator: Poedit 3.10\n"
 
 #: Qt default
 msgid "OK"
@@ -116,14 +116,6 @@ msgstr "&Speichern"
 #: Qt default
 msgid "Restore Defaults"
 msgstr "Standardwerte wiederherstellen"
-
-msgctxt "CDN|Download Server"
-msgid "KeeperFX.net (Default, Germany)"
-msgstr "KeeperFX.net (Standard, Deutschland)"
-
-msgctxt "CDN|Download Server"
-msgid "Cloudflare CDN (Worldwide)"
-msgstr ""
 
 msgctxt "CopyDkFilesDialog|Window Title"
 msgid "Copy DK Files"
@@ -284,6 +276,16 @@ msgstr ""
 "Falls du einen gespeicherten Spielstand hast, kann dieser weitere "
 "Informationen für uns enthalten. Du kannst ihn hier hinzufügen."
 
+msgctxt "CrashDialog|Checkbox"
+msgid "Include a replay of the game up to the crash"
+msgstr ""
+
+msgctxt "CrashDialog|Checkbox"
+msgid ""
+"Include crash dump (helps us find the cause, but can contain your OS "
+"username or file paths)"
+msgstr ""
+
 msgctxt "CrashDialog|Input box title"
 msgid "Contact Information (Optional)"
 msgstr "Kontaktdaten (Optional)"
@@ -315,6 +317,14 @@ msgstr "Keine Spielstände gefunden"
 msgctxt "CrashDialog|Default Savefile"
 msgid "None"
 msgstr "Keine"
+
+msgctxt "CrashDialog|Checkbox"
+msgid "No crash dump was written"
+msgstr ""
+
+msgctxt "CrashDialog|Checkbox"
+msgid "No replay was being recorded"
+msgstr ""
 
 msgctxt "CrashDialog|MessageBox Title"
 msgid "Crash Report"
@@ -629,9 +639,11 @@ msgid ""
 msgstr ""
 "Es sieht so aus als wäre KeeperFX abgestürtzt.\n"
 "\n"
-"Das versenden des Absturzberichts ist deaktiviert, da die Option 'heavylog' verwendet wird.\n"
+"Das versenden des Absturzberichts ist deaktiviert, da die Option 'heavylog' "
+"verwendet wird.\n"
 "\n"
-"Wenn du Unterstüzung benötigst, bitte erstelle ein Ticket auf Github oder kontaktiere uns im 'Keeper Klan' Discord."
+"Wenn du Unterstüzung benötigst, bitte erstelle ein Ticket auf Github oder "
+"kontaktiere uns im 'Keeper Klan' Discord."
 
 msgctxt "InstallKfxDialog|Window Title"
 msgid "Install KeeperFX"
@@ -794,6 +806,29 @@ msgctxt "InstallKfxDialog|MessageBox Text"
 msgid "KeeperFX has been successfully installed!"
 msgstr "KeeperFX wurde erfolgreich installiert!"
 
+msgctxt "KfxVersion|Release Type"
+msgid "Unknown"
+msgstr ""
+
+msgctxt "KfxVersion|Release Type"
+msgid "Stable"
+msgstr ""
+
+#, fuzzy
+#| msgctxt "InstallKfxDialog|Game Release Build"
+#| msgid "Alpha"
+msgctxt "KfxVersion|Release Type"
+msgid "Alpha"
+msgstr "Alpha"
+
+msgctxt "KfxVersion|Release Type"
+msgid "Prototype"
+msgstr ""
+
+msgctxt "KfxVersion|Release Type"
+msgid "Development"
+msgstr ""
+
 msgctxt "LauncherMainWindow|"
 msgid "KeeperFX Launcher"
 msgstr "KeeperFX Launcher"
@@ -817,6 +852,10 @@ msgstr "Mods"
 msgctxt "LauncherMainWindow|Button"
 msgid "Workshop"
 msgstr "Workshop"
+
+msgctxt "LauncherMainWindow|Button"
+msgid "Replays"
+msgstr ""
 
 #, fuzzy
 #| msgctxt "SettingsDialog|Checkbox Toggle"
@@ -872,7 +911,8 @@ msgctxt "LauncherMainWindow|MessageBox Text"
 msgid ""
 "This launcher version is a prototype and should only be used for testing."
 msgstr ""
-"Diese Launcher Version ist ein Prototyp und sollte nur zum Testen verwendet werden."
+"Diese Launcher Version ist ein Prototyp und sollte nur zum Testen verwendet "
+"werden."
 
 msgctxt "LauncherMainWindow|MessageBox Title"
 msgid "KeeperFX Error"
@@ -935,18 +975,6 @@ msgstr "Spielstand laden"
 msgctxt "LauncherMainWindow|Menu"
 msgid "Direct connect (MP)"
 msgstr "Direkte Verbindung (MP)"
-
-msgctxt "LauncherMainWindow|Menu"
-msgid "Scan local network (MP)"
-msgstr "Lokales Netzwerk scannen (MP)"
-
-msgctxt "LauncherMainWindow|Menu"
-msgid "Test internet lobby (MP)"
-msgstr "Interne Lobby testen (MP)"
-
-msgctxt "LauncherMainWindow|Menu"
-msgid "Run packetfile"
-msgstr "Packetfile starten"
 
 msgctxt "LauncherMainWindow|Menu"
 msgid "Start without mods"
@@ -1017,9 +1045,11 @@ msgid ""
 "\n"
 "If the issue persists, check your internet connection and firewall settings."
 msgstr ""
-"Nicht möglich die neuste Version von KeeperFX von der Website zu holen. Versuch es später nochmal.\n"
+"Nicht möglich die neuste Version von KeeperFX von der Website zu holen. "
+"Versuch es später nochmal.\n"
 "\n"
-"Wenn die Probleme weiterhin bestehen, überprüfe deine Internetverbindung und deine Firewall Einstellungen."
+"Wenn die Probleme weiterhin bestehen, überprüfe deine Internetverbindung und "
+"deine Firewall Einstellungen."
 
 msgctxt "LauncherMainWindow|MessageBox Title"
 msgid "KeeperFX Verification Error"
@@ -1060,41 +1090,103 @@ msgctxt "LauncherMainWindow|Window Title"
 msgid "KeeperFX Launcher"
 msgstr "KeeperFX Launcher"
 
-msgctxt "ModManagerDialog|"
-msgid "KeeperFX Mod Manager"
-msgstr "KeeperFX Mod Manager"
+#, fuzzy
+#| msgctxt "DownloadMusicDialog|Dialog Title"
+#| msgid "KeeperFX Background Music"
+msgctxt "LauncherMainWindow|Messagebox Title"
+msgid "KeeperFX Version Mismatch"
+msgstr "KeeperFX Hintergrund Musik"
 
-msgctxt "ModManagerDialog|Header"
-msgid "Mod Manager"
-msgstr "Mod Manager"
-
-msgctxt "RunPacketFileDialog|Dialog Title"
-msgid "Run Packetfile"
-msgstr "Packetfile starten"
-
-msgctxt "RunPacketFileDialog|Header"
-msgid "Run Packetfile"
-msgstr "Packetfile starten"
-
-msgctxt "RunPacketFileDialog|Information Label"
+#, qt-format
+msgctxt "LauncherMainWindow|Messagebox Text"
 msgid ""
-"Select a packetfile to replay. KeeperFX will be started and the packetfile "
-"will automatically start playing."
+"The launcher has detected that the installed KeeperFX release type (%1) does "
+"not match what the launcher was expecting (%2).\n"
+"\n"
+"This can happen if you manually installed a KeeperFX version after "
+"installing the game using the launcher, or if you changed your release type "
+"in the settings without letting the launcher update the files.\n"
+"\n"
+"Please select which version you want to use:"
 msgstr ""
-"Wähle ein Packetfile zum abspielen aus. KeeperFX wird gestartet und das "
-"Packetfile wird automatisch abgespielt."
 
-msgctxt "RunPacketFileDialog|Notice Label"
-msgid "Packetsave will be disabled when loading a packetfile."
-msgstr "Packetsave ist nicht verfügbar wenn ein Packetfile geladen wird."
+msgctxt "ReplayDialog|Dialog Title"
+msgid "Replays"
+msgstr ""
 
-msgctxt "RunPacketFileDialog|Button"
-msgid "Cancel"
-msgstr "Abbrechen"
+msgctxt "ReplayDialog|Header"
+msgid "Replays"
+msgstr ""
 
-msgctxt "RunPacketFileDialog|Button"
+msgctxt "ReplayDialog|Information Label"
+msgid ""
+"These are your stored replays. You can either play them directly in KeeperFX "
+"or copy them to your clipboard if you want to share them with others."
+msgstr ""
+
+#, fuzzy
+#| msgid "Close"
+msgctxt "ReplayDialog|Button"
+msgid "Close"
+msgstr "Schließen"
+
+msgctxt "ReplayDialog|Button"
+msgid "Copy to Clipboard"
+msgstr ""
+
+#, fuzzy
+#| msgctxt "RunPacketFileDialog|Button"
+#| msgid "Start"
+msgctxt "ReplayDialog|Button"
 msgid "Start"
 msgstr "Starten"
+
+msgctxt "ReplayDialog|Replay Table Column Header"
+msgid "Type"
+msgstr ""
+
+msgctxt "ReplayDialog|Replay Table Column Header"
+msgid "Name"
+msgstr ""
+
+msgctxt "ReplayDialog|Replay Table Column Header"
+msgid "Size"
+msgstr ""
+
+msgctxt "ReplayDialog|Replay Table Column Header"
+msgid "Date"
+msgstr ""
+
+msgctxt "ReplayDialog|Replay Type"
+msgid "Unknown"
+msgstr ""
+
+msgctxt "ReplayDialog|Replay Type"
+msgid "Freeplay"
+msgstr ""
+
+#, fuzzy
+#| msgctxt "LauncherMainWindow|Menu"
+#| msgid "Play campaign"
+msgctxt "ReplayDialog|Replay Type"
+msgid "Campaign"
+msgstr "Kampagne spielen"
+
+#, fuzzy
+#| msgctxt "SettingsDialog|Tab Title"
+#| msgid "Multiplayer"
+msgctxt "ReplayDialog|Replay Type"
+msgid "Multiplayer"
+msgstr "Multiplayer"
+
+#, qt-format
+msgctxt "ReplayDialog|Replay Filesize"
+msgid "%1 KiB"
+msgstr ""
+
+msgctxt "ReplayDialog|Button State Text"
+msgid "Copied!"
+msgstr ""
 
 msgctxt "ScanNetworkDialog|Window Title"
 msgid "Scan Network"
@@ -1170,6 +1262,10 @@ msgid "Display Intro"
 msgstr "Intro anzeigen"
 
 msgctxt "SettingsDialog|Checkbox Toggle"
+msgid "Display splash screens"
+msgstr "Splash-Screens anzeigen"
+
+msgctxt "SettingsDialog|Checkbox Toggle"
 msgid "Enable Cheats"
 msgstr "Cheats erlauben"
 
@@ -1181,19 +1277,66 @@ msgctxt "SettingsDialog|Dropdown Title Label"
 msgid "Screenshot type"
 msgstr "Screenshot Typ"
 
+msgctxt "SettingsDialog|Checkbox Toggle"
+msgid "Automatically enable flee"
+msgstr "Flucht automatisch anschalten"
+
+msgctxt "SettingsDialog|Checkbox Toggle"
+msgid "Automatically enable imprison"
+msgstr "Einsperren automatisch anschalten"
+
+msgctxt "SettingsDialog|Max. Zoom Distance Tooltip"
+msgid ""
+"The maximum distance you can zoom out the camera [0 - 100].\n"
+"\n"
+"0 = original Dungeon Keeper maximum distance\n"
+"60 = KeeperFX default distance\n"
+"100 = KeeperFX maximum distance\n"
+"\n"
+"Note: This is not a percentage"
+msgstr ""
+
+msgctxt "SettingsDialog|"
+msgid ""
+"Max. zoom distance\n"
+"(default = 60)"
+msgstr ""
+
 msgctxt "SettingsDialog|Textinput Title Label"
 msgid ""
 "Gameturns per second\n"
 "(default = 20)"
 msgstr "Spielzüge/Turns pro Sekunde (Standard = 20)"
 
-msgctxt "SettingsDialog|Textinput Title Label"
-msgid "Command character"
-msgstr "Command-Zeichen"
+msgctxt "SettingsDialog|"
+msgid "Campaign max. replays"
+msgstr ""
 
-msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Display splash screens"
-msgstr "Splash-Screens anzeigen"
+msgctxt "SettingsDialog|"
+msgid "Freeplay max. replays"
+msgstr ""
+
+#, fuzzy
+#| msgctxt "SettingsDialog|Tab Title"
+#| msgid "Multiplayer"
+msgctxt "SettingsDialog|"
+msgid "Multiplayer max. replays"
+msgstr "Multiplayer"
+
+msgctxt "SettingsDialog|Textinput Title Label"
+msgid ""
+"Replay max. filesize\n"
+"(0 = unlimited)"
+msgstr ""
+
+#. Shorthand for 'kibibyte'
+msgctxt "SettingsDialog|Measurement Unit Label"
+msgid "KiB"
+msgstr ""
+
+msgctxt "SettingsDialog|Textinput Title Label"
+msgid "Game launch options"
+msgstr ""
 
 msgctxt "SettingsDialog|Checkbox Toggle"
 msgid "Enable delta time"
@@ -1203,57 +1346,20 @@ msgctxt "SettingsDialog|Checkbox Toggle"
 msgid "Freeze game when not focused"
 msgstr "Spiel pausieren, wenn es nicht im Fokus ist"
 
-msgctxt "SettingsDialog|Textinput Title Label"
-msgid "Packetsave filename"
-msgstr "Packetsave Dateiname"
-
+#, fuzzy
+#| msgctxt "SettingsDialog|Checkbox Toggle"
+#| msgid "Automatically enable flee"
 msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Enable Packetsave"
-msgstr "Packetsave anschalten"
+msgid "Automatically save replays"
+msgstr "Flucht automatisch anschalten"
 
 msgctxt "SettingsDialog|Checkbox Toggle"
 msgid "Exit on LUA error"
 msgstr "Spiel bei LUA Fehler beenden"
 
-msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Automatically enable flee"
-msgstr "Flucht automatisch anschalten"
-
-msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Automatically enable imprison"
-msgstr "Einsperren automatisch anschalten"
-
-msgctxt "SettingsDialog|Textinput Title Label"
-msgid "Game launch options"
-msgstr ""
-
 msgctxt "SettingsDialog|Tab Title"
 msgid "Graphics"
 msgstr "Grafikeinstellungen"
-
-#, fuzzy
-#| msgctxt "SettingsDialog|Checkbox Toggle"
-#| msgid "Smoothen video"
-msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Smoothen edges"
-msgstr "Kantenglättung"
-
-msgctxt "SettingsDialog|Dropdown Title Label"
-msgid "Resolution"
-msgstr "Auflösung"
-
-msgctxt "SettingsDialog|Dropdown Title Label"
-msgid "Display mode"
-msgstr "Anzeigemodus"
-
-msgctxt "SettingsDialog|Dropdown Title Label"
-msgid "Display monitor"
-msgstr "Anzeigemonitor"
-
-#. Should be kept very short
-msgctxt "SettingsDialog|Dropdown Title Label"
-msgid "View 1"
-msgstr "Anzeige 1"
 
 #. Should be kept very short
 msgctxt "SettingsDialog|Dropdown Title Label"
@@ -1262,30 +1368,21 @@ msgstr "Anzeige 2"
 
 #. Should be kept very short
 msgctxt "SettingsDialog|Dropdown Title Label"
+msgid "View 1"
+msgstr "Anzeige 1"
+
+msgctxt "SettingsDialog|Dropdown Title Label"
+msgid "Display mode"
+msgstr "Anzeigemodus"
+
+#. Should be kept very short
+msgctxt "SettingsDialog|Dropdown Title Label"
 msgid "View 3"
 msgstr "Anzeige 3"
 
-#. This is shown under the views configuration
-msgctxt "SettingsDialog|Information Label"
-msgid ""
-"<i>Switch between in-game views by pressing <strong>Alt + R</strong></i>"
-msgstr "<i>Wechsel zwischen Anzeigemodi mit <strong>Alt + R</strong></i>"
-
 msgctxt "SettingsDialog|Dropdown Title Label"
-msgid "Resize Movies"
-msgstr "Größe von Videos anpassen"
-
-msgctxt "SettingsDialog|Textinput Title Label"
-msgid "Creature flower size (px)"
-msgstr "Größe der HP-Anzeige von Kreaturen (px)"
-
-msgctxt "SettingsDialog|Textinput Title Label"
-msgid "Hand size %"
-msgstr "Hand-Größe %"
-
-msgctxt "SettingsDialog|Textinput Title Label"
-msgid "Select box line size %"
-msgstr "Größe der Auswahl-Box %"
+msgid "Resolution"
+msgstr "Auflösung"
 
 #. Should be kept very short
 msgctxt "SettingsDialog|Dropdown Title Label"
@@ -1294,17 +1391,89 @@ msgstr "Menü"
 
 #. Should be kept very short
 msgctxt "SettingsDialog|Dropdown Title Label"
-msgid "Failsafe"
-msgstr "Failsafe"
-
-#. Should be kept very short
-msgctxt "SettingsDialog|Dropdown Title Label"
 msgid "Movies"
 msgstr "Videos"
 
+#. Should be kept very short
+msgctxt "SettingsDialog|Dropdown Title Label"
+msgid "Failsafe"
+msgstr "Failsafe"
+
+#. This is shown under the views configuration
+msgctxt "SettingsDialog|Information Label"
+msgid ""
+"<i>Switch between in-game views by pressing <strong>Alt + R</strong></i>"
+msgstr "<i>Wechsel zwischen Anzeigemodi mit <strong>Alt + R</strong></i>"
+
+msgctxt "SettingsDialog|Dropdown Title Label"
+msgid "Display monitor"
+msgstr "Anzeigemonitor"
+
 msgctxt "SettingsDialog|Textinput Title Label"
-msgid "Max. FPS (0 = unlimited)"
+msgid ""
+"Max. FPS\n"
+"(0 = unlimited)"
 msgstr ""
+
+msgctxt "SettingsDialog|Dropdown Title Label"
+msgid "Resize Movies"
+msgstr "Größe von Videos anpassen"
+
+#, fuzzy
+#| msgctxt "SettingsDialog|Checkbox Toggle"
+#| msgid "Smoothen video"
+msgctxt "SettingsDialog|Checkbox Toggle"
+msgid "Smoothen edges"
+msgstr "Kantenglättung"
+
+#, fuzzy
+#| msgctxt "SettingsDialog|Checkbox Toggle"
+#| msgid "Automatically enable flee"
+msgctxt "SettingsDialog|Checkbox Toggle"
+msgid "Automatically determine max. FPS"
+msgstr "Flucht automatisch anschalten"
+
+msgctxt "SettingsDialog|Dropdown Title Label"
+msgid "Rendering Backend"
+msgstr ""
+
+#, fuzzy
+#| msgctxt "SettingsDialog|Checkbox Toggle"
+#| msgid "Enable sound"
+msgctxt "SettingsDialog|Checkbox Toggle"
+msgid "Enable VSync"
+msgstr "Sound anschalten"
+
+#, fuzzy
+#| msgctxt "SettingsDialog|Textinput Title Label"
+#| msgid "Creature flower size (px)"
+msgctxt "SettingsDialog|Textinput Title Label"
+msgid "Creature flower size"
+msgstr "Größe der HP-Anzeige von Kreaturen (px)"
+
+#. Shorthand for 'pixel(s)'
+msgctxt "SettingsDialog|Measurement Unit Label"
+msgid "px"
+msgstr ""
+
+#, fuzzy
+#| msgctxt "SettingsDialog|Textinput Title Label"
+#| msgid "Hand size %"
+msgctxt "SettingsDialog|Textinput Title Label"
+msgid "Hand size"
+msgstr "Hand-Größe %"
+
+#. Shorthand for 'percent'
+msgctxt "SettingsDialog|Measurement Unit Label"
+msgid "%"
+msgstr ""
+
+#, fuzzy
+#| msgctxt "SettingsDialog|Textinput Title Label"
+#| msgid "Select box line size %"
+msgctxt "SettingsDialog|Textinput Title Label"
+msgid "Select box line size"
+msgstr "Größe der Auswahl-Box %"
 
 msgctxt "SettingsDialog|Textinput Title Label"
 msgid ""
@@ -1318,36 +1487,44 @@ msgctxt "SettingsDialog|Textinput Title Label"
 msgid ""
 "Neutral flash rate\n"
 "(default = 1)"
-msgstr ""
-"Neutraler Farbwechsel Intervall"
-"(Defaultwert = 1)"
+msgstr "Neutraler Farbwechsel Intervall(Defaultwert = 1)"
 
-#, fuzzy
-#| msgctxt "SettingsDialog|Checkbox Toggle"
-#| msgid "Automatically enable flee"
 msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Automatically determine max. FPS"
-msgstr "Flucht automatisch anschalten"
+msgid "Enable map fade animation"
+msgstr ""
+
+msgctxt "SettingsDialog|Viewport Mode Tooltip"
+msgid ""
+"How the in-game view shares the screen with the sidebar, in every view.\n"
+"\n"
+"Original = the view stops at the sidebar\n"
+"Full = the view spans the screen and the sidebar is drawn over it\n"
+"Full (Letterbox) = same as 'Full' but with black under the sidebar"
+msgstr ""
+
+msgctxt "SettingsDialog|Dropdown Title Label"
+msgid "Viewport mode"
+msgstr ""
 
 msgctxt "SettingsDialog|Tab Title"
 msgid "Sound"
 msgstr "Sound"
 
 msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Enable sound"
-msgstr "Sound anschalten"
-
-msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Use CD music instead of local files"
-msgstr "Musik von CD anstatt lokalen Dateien verwenden"
+msgid "Mute audio when game is not focused"
+msgstr "Audio stummschalten wenn Spiel nicht fokusiert ist"
 
 msgctxt "SettingsDialog|Checkbox Toggle"
 msgid "Pause music when game is paused"
 msgstr "Musik pausieren wenn Spiel pausiert ist"
 
 msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Enable atmospheric sounds"
-msgstr "Atmosphärische Geräusche anschalten"
+msgid "Use CD music instead of local files"
+msgstr "Musik von CD anstatt lokalen Dateien verwenden"
+
+msgctxt "SettingsDialog|Checkbox Toggle"
+msgid "Enable sound"
+msgstr "Sound anschalten"
 
 msgctxt "SettingsDialog|Dropdown Title Label"
 msgid "Frequency"
@@ -1358,22 +1535,30 @@ msgid "Volume"
 msgstr "Lautstärke"
 
 msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Mute audio when game is not focused"
-msgstr "Audio stummschalten wenn Spiel nicht fokusiert ist"
+msgid "Enable atmospheric sounds"
+msgstr "Atmosphärische Geräusche anschalten"
 
 msgctxt "SettingsDialog|Tab Title"
 msgid "Input"
 msgstr "Eingabe"
 
-msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Lock cursor in possession"
-msgstr "Cursor feststellen"
+msgctxt "SettingsDialog|Slider Title Label"
+msgid "Mouse sensitivity"
+msgstr "Mausempfindlichkeit"
+
+msgctxt "SettingsDialog|Dropdown Title Label"
+msgid "Zoom towards cursor"
+msgstr ""
+
+msgctxt "SettingsDialog|Dropdown Title Label"
+msgid "Rotate around cursor"
+msgstr ""
 
 msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Unlock cursor when game is paused"
-msgstr "Cursor entsperren wenn Spiel pausiert ist"
+msgid "Raw mouse input"
+msgstr "Direktes Maus-Input"
 
-#. "Alternative Input"
+#. "Capture Cursor"
 #, fuzzy
 #| msgctxt "SettingsDialog|Checkbox Toggle"
 #| msgid "Unlock cursor when game is paused"
@@ -1382,16 +1567,16 @@ msgid "Unlock cursor from game window"
 msgstr "Cursor entsperren wenn Spiel pausiert ist"
 
 msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Screen edge camera panning"
-msgstr "Kamerabewegung am Bildschirmrand"
-
-msgctxt "SettingsDialog|Slider Title Label"
-msgid "Mouse sensitivity"
-msgstr "Mausempfindlichkeit"
+msgid "Unlock cursor when game is paused"
+msgstr "Cursor entsperren wenn Spiel pausiert ist"
 
 msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Raw mouse input"
-msgstr "Direktes Maus-Input"
+msgid "Lock cursor in possession"
+msgstr "Cursor feststellen"
+
+msgctxt "SettingsDialog|Checkbox Toggle"
+msgid "Screen edge camera panning"
+msgstr "Kamerabewegung am Bildschirmrand"
 
 msgctxt "SettingsDialog|Dropdown Title Label"
 msgid "Default tag mode"
@@ -1401,28 +1586,76 @@ msgctxt "SettingsDialog|Checkbox Toggle"
 msgid "Enable tag mode toggle (Right-click)"
 msgstr "Markierungsmodus mit rechter Maustaste wechseln"
 
+msgctxt "SettingsDialog|Relative Mouse Mode Tooltip"
+msgid ""
+"Mouse locking method.\n"
+"\n"
+"- Enabled: Use SDL relative (\"raw\") mode for 1:1 deltas\n"
+"- Disabled: Use older grab-and-warp scheme (confines and re-centers the "
+"cursor)\n"
+"\n"
+"Disable this if the mouse feels off."
+msgstr ""
+
+#, fuzzy
+#| msgctxt "SettingsDialog|Checkbox Toggle"
+#| msgid "Enable delta time"
+msgctxt "SettingsDialog|Checkbox Toggle"
+msgid "Enable relative mouse mode"
+msgstr "Delta Time verwenden"
+
 msgctxt "SettingsDialog|Tab Title"
 msgid "Multiplayer"
 msgstr "Multiplayer"
 
+#, fuzzy
+#| msgctxt "SettingsDialog|Textinput Title Label"
+#| msgid "Masterserver"
 msgctxt "SettingsDialog|Textinput Title Label"
-msgid "Masterserver"
+msgid "Matchmaking server"
 msgstr "Master-Server"
+
+#, fuzzy
+#| msgctxt "SettingsDialog|Tab Title"
+#| msgid "Multiplayer"
+msgctxt "SettingsDialog|Textinput Title Label"
+msgid "Multiplayer port"
+msgstr "Multiplayer"
+
+#, fuzzy
+#| msgctxt "SettingsDialog|Checkbox Toggle"
+#| msgid "Enable crash reporting"
+msgctxt "SettingsDialog|Checkbox Toggle"
+msgid "Enable matchmaking"
+msgstr "Crash Reports senden"
 
 msgctxt "SettingsDialog|Tab Title"
 msgid "Launcher"
 msgstr "Launcher"
 
-#, fuzzy
-#| msgctxt "SettingsDialog|Checkbox Toggle"
-#| msgid "Check for KeeperFX updates"
+msgctxt "SettingsDialog|Dropdown Title Label"
+msgid "Launcher language"
+msgstr "Sprache des Launchers"
+
+msgctxt "SettingsDialog|Dropdown Title Label"
+msgid "Play button theme"
+msgstr "Theme des Spielen-Buttons"
+
 msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Automatically check for KeeperFX updates"
-msgstr "KeeperFX Updates abrufen"
+msgid "Enable website integration"
+msgstr "Website Integration anschalten"
 
 msgctxt "SettingsDialog|Checkbox Toggle"
 msgid "Enable crash reporting"
 msgstr "Crash Reports senden"
+
+msgctxt "SettingsDialog|Checkbox Toggle"
+msgid "Open on same screen as game"
+msgstr "Auf gleichem Bildschirm wie Spiel öffnen"
+
+msgctxt "SettingsDialog|Checkbox Toggle"
+msgid "Show directory name in window title"
+msgstr "Zeige Pfadname im Fesntertitel"
 
 #, fuzzy
 #| msgctxt "CrashDialog|Header"
@@ -1430,34 +1663,6 @@ msgstr "Crash Reports senden"
 msgctxt "SettingsDialog|Dropdown Title Label"
 msgid "KeeperFX Release Channel"
 msgstr "KeeperFX ist abgestürzt"
-
-msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Enable website integration"
-msgstr "Website Integration anschalten"
-
-msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Open on same screen as game"
-msgstr "Auf gleichem Bildschirm wie Spiel öffnen"
-
-msgctxt "SettingsDialog|Dropdown Title Label"
-msgid "Launcher language"
-msgstr "Sprache des Launchers"
-
-msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Update automatically"
-msgstr "Automatisch updaten"
-
-msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Backup savefiles during update"
-msgstr "Backup von Spielständen bei Updates erzeugen"
-
-msgctxt "SettingsDialog|Dropdown Title Label"
-msgid "Play button theme"
-msgstr "Theme des Spielen-Buttons"
-
-msgctxt "SettingsDialog|Button"
-msgid "Show launcher command line options"
-msgstr "Zeige Launcher Kommandozeilen Optionen"
 
 msgctxt "SettingsDialog|Textinput Title Label"
 msgid ""
@@ -1467,9 +1672,31 @@ msgstr ""
 "Updateprüfungsinterval in Tagen\n"
 "(0 = immer prüfen)"
 
+#, fuzzy
+#| msgctxt "DownloadMusicDialog|Button"
+#| msgid "Download"
+msgctxt "SettingsDialog|Dropdown Title Label"
+msgid "Download Server"
+msgstr "Runterladen"
+
+msgctxt "SettingsDialog|Button"
+msgid "Show launcher command line options"
+msgstr "Zeige Launcher Kommandozeilen Optionen"
+
+#, fuzzy
+#| msgctxt "SettingsDialog|Checkbox Toggle"
+#| msgid "Check for KeeperFX updates"
 msgctxt "SettingsDialog|Checkbox Toggle"
-msgid "Show directory name in window title"
-msgstr "Zeige Pfadname im Fesntertitel"
+msgid "Automatically check for KeeperFX updates"
+msgstr "KeeperFX Updates abrufen"
+
+msgctxt "SettingsDialog|Checkbox Toggle"
+msgid "Update automatically"
+msgstr "Automatisch updaten"
+
+msgctxt "SettingsDialog|Checkbox Toggle"
+msgid "Backup savefiles during update"
+msgstr "Backup von Spielständen bei Updates erzeugen"
 
 #, fuzzy
 #| msgctxt "FileRemoverDialog|Header"
@@ -1477,13 +1704,6 @@ msgstr "Zeige Pfadname im Fesntertitel"
 msgctxt "SettingsDialog|Checkbox Toggle"
 msgid "Automatically remove leftover files"
 msgstr "Unbenötigte Dateien entfernen"
-
-#, fuzzy
-#| msgctxt "DownloadMusicDialog|Button"
-#| msgid "Download"
-msgctxt "SettingsDialog|Dropdown Title Label"
-msgid "Download Server"
-msgstr "Runterladen"
 
 msgctxt "SettingsDialog|Tab Title"
 msgid "API"
@@ -1505,6 +1725,54 @@ msgctxt "SettingsDialog|Dialog Button"
 msgid "Open config file"
 msgstr "Konfigurationsdatei öffnen"
 
+msgctxt "SettingsDialog|Renderer Dropdown"
+msgid "Software"
+msgstr ""
+
+msgctxt "SettingsDialog|Renderer Dropdown"
+msgid "OpenGL"
+msgstr ""
+
+msgctxt "SettingsDialog|Zoom To Cursor Dropdown"
+msgid "Never"
+msgstr ""
+
+msgctxt "SettingsDialog|Zoom To Cursor Dropdown"
+msgid "Mousewheel only"
+msgstr ""
+
+msgctxt "SettingsDialog|Zoom To Cursor Dropdown"
+msgid "Mousewheel & Keyboard"
+msgstr ""
+
+msgctxt "SettingsDialog|Rotate Around Cursor Dropdown"
+msgid "Never"
+msgstr ""
+
+msgctxt "SettingsDialog|Rotate Around Cursor Dropdown"
+msgid "Always"
+msgstr ""
+
+msgctxt "SettingsDialog|Rotate Around Cursor Dropdown"
+msgid "Movement Keys Only (While holding Ctrl)"
+msgstr ""
+
+msgctxt "SettingsDialog|Rotate Around Cursor Dropdown"
+msgid "Rotation Keys Only"
+msgstr ""
+
+msgctxt "SettingsDialog|Viewport Mode Dropdown"
+msgid "Original"
+msgstr ""
+
+msgctxt "SettingsDialog|Viewport Mode Dropdown"
+msgid "Full"
+msgstr ""
+
+msgctxt "SettingsDialog|Viewport Mode Dropdown"
+msgid "Full (Letterbox)"
+msgstr ""
+
 msgctxt "SettingsDialog|Default Tag Mode Dropdown"
 msgid "Single"
 msgstr "Einzeln"
@@ -1516,6 +1784,22 @@ msgstr "Ziehen"
 msgctxt "SettingsDialog|Default Tag Mode Dropdown"
 msgid "Remember Last"
 msgstr "Letzte Auswahl merken"
+
+msgctxt "SettingsDialog|Display Mode Dropdown"
+msgid "Fullscreen"
+msgstr "Vollbildschirm"
+
+msgctxt "SettingsDialog|Display Mode Dropdown"
+msgid "Windowed"
+msgstr "Fenstermodus"
+
+msgctxt "SettingsDialog|Display Mode Dropdown"
+msgid "Borderless"
+msgstr ""
+
+msgctxt "SettingsDialog|Display Mode Dropdown"
+msgid "One window across every monitor"
+msgstr ""
 
 msgctxt "SettingsDialog|Play Button Theme Dropdown"
 msgid "Qt Fusion Dark"
@@ -1552,14 +1836,6 @@ msgstr "Wie Desktop"
 msgctxt "SettingsDialog|Resolution Dropdown"
 msgid "Custom..."
 msgstr "Benutzerdefiniert..."
-
-msgctxt "SettingsDialog|Display Mode Dropdown"
-msgid "Fullscreen"
-msgstr "Vollbildschirm"
-
-msgctxt "SettingsDialog|Display Mode Dropdown"
-msgid "Windowed"
-msgstr "Fenstermodus"
 
 msgctxt "SettingsDialog|Atmosphere Frequency Dropdown"
 msgid "Low"
@@ -1600,6 +1876,15 @@ msgid "Alpha"
 msgstr "Alpha"
 
 #, qt-format
+msgctxt "SettingsDialog|Mouse Sensitivity Slider Percentage Label"
+msgid "%1%"
+msgstr ""
+
+msgctxt "SettingsDialog|Link"
+msgid "Set to default server"
+msgstr ""
+
+#, qt-format
 msgctxt "SettingsDialog|About Label"
 msgid "KeeperFX v%1"
 msgstr "KeeperFX v%1"
@@ -1631,6 +1916,21 @@ msgstr "KeeperFX Mitwirkende: %1"
 msgctxt "SettingsDialog|Label Translator List"
 msgid "KeeperFX Launcher Translators: %1"
 msgstr "KeeperFX Launcher v%1"
+
+msgctxt "SettingsDialog|MessageBox Text"
+msgid "Multiplayer port and API port must be different when API is enabled"
+msgstr ""
+
+#, fuzzy
+#| msgctxt "LauncherMainWindow|Button"
+#| msgid "Settings"
+msgctxt "SettingsDialog|MessageBox Title"
+msgid "Invalid Settings"
+msgstr "Einstellungen"
+
+msgctxt "SettingsDialog|MessageBox Text"
+msgid "Cannot save settings due to the following errors:"
+msgstr ""
 
 msgctxt "SettingsDialog|MessageBox Title"
 msgid "KeeperFX Settings"
@@ -1726,7 +2026,8 @@ msgid ""
 "It seems the launcher does not have permission to write files in the "
 "application directory."
 msgstr ""
-"Es sieht so aus als würden dem Launcher Rechte fehlen um in dem Programmpfad Dateien zu erstellen."
+"Es sieht so aus als würden dem Launcher Rechte fehlen um in dem Programmpfad "
+"Dateien zu erstellen."
 
 msgctxt "UpdateDialog|Failure Message"
 msgid "You might have to start the launcher with administrator rights."
@@ -1741,11 +2042,13 @@ msgid ""
 "\n"
 "If the issue persists, restart your PC and retry the update."
 msgstr ""
-"KeeperFX läuft gerade. Der Updater kann die Spieldateien nicht ersetzen sollange KeeperFX läuft.\n"
+"KeeperFX läuft gerade. Der Updater kann die Spieldateien nicht ersetzen "
+"sollange KeeperFX läuft.\n"
 "\n"
 "Bitte schließe KeeperFX und probiere es nocheinmal.\n"
 "\n"
-"Wenn das Problem bestehen bleibt, versuch deinen PC neuzustarten und starte das Update neu."
+"Wenn das Problem bestehen bleibt, versuch deinen PC neuzustarten und starte "
+"das Update neu."
 
 msgctxt "UpdateDialog|Failure Message"
 msgid ""
@@ -1759,14 +2062,16 @@ msgstr ""
 "\n"
 "Bitte schließe ihn und probiere es nocheinmal.\n"
 "\n"
-"Wenn das Problem bestehen bleibt, versuch deinen PC neuzustarten und starte das Update neu."
+"Wenn das Problem bestehen bleibt, versuch deinen PC neuzustarten und starte "
+"das Update neu."
 
 msgctxt "UpdateDialog|Failure Message"
 msgid ""
 "The updater failed to grab the latest stable version which is required for "
 "this alpha."
 msgstr ""
-"Der Updater hat einen Fehler beim holen der neusten stabilen Version, welche eine Vorraussetzung ist für diese Alphaversion."
+"Der Updater hat einen Fehler beim holen der neusten stabilen Version, welche "
+"eine Vorraussetzung ist für diese Alphaversion."
 
 msgctxt "UpdateDialog|Title label"
 msgid "Updating..."
@@ -1814,6 +2119,27 @@ msgctxt "UpdateDialog|Progress bar"
 msgid "Downloading: %p%"
 msgstr "Lade runter: %p%"
 
+#, fuzzy, qt-format
+#| msgctxt "UpdateDialog|Failure Message"
+#| msgid "Failed to open file: %1"
+msgctxt "UpdateDialog|Failure Message"
+msgid "Failed to download file: %1 (%2)"
+msgstr "Datei konnte nicht geöffnet werden: %1"
+
+#, fuzzy, qt-format
+#| msgctxt "UpdateDialog|Failure Message"
+#| msgid "Failed to open file: %1"
+msgctxt "UpdateDialog|Failure Message"
+msgid "Failed to open file for writing: %1"
+msgstr "Datei konnte nicht geöffnet werden: %1"
+
+#, fuzzy, qt-format
+#| msgctxt "UpdateDialog|Failure Message"
+#| msgid "Failed to open file: %1"
+msgctxt "UpdateDialog|Failure Message"
+msgid "Failed to write file: %1"
+msgstr "Datei konnte nicht geöffnet werden: %1"
+
 msgctxt "UpdateDialog|Failure Message"
 msgid "The temporary directory does not exist"
 msgstr "Das temporäre Verzeichnis existiert nicht"
@@ -1851,7 +2177,8 @@ msgid ""
 "It is possible an antivirus is causing this problem. Try disabling it and "
 "try again."
 msgstr ""
-"Es ist möglich ein Antivirus ist die Ursache für das Problem. Versuch diesen zu deaktieren und versuch es nochmal."
+"Es ist möglich ein Antivirus ist die Ursache für das Problem. Versuch diesen "
+"zu deaktieren und versuch es nochmal."
 
 msgctxt "UpdateDialog|Failure message"
 msgid "Failed to move all downloaded files"
@@ -1869,7 +2196,68 @@ msgid ""
 "Failed to determine the KeeperFX version. This is required to submit a crash "
 "report."
 msgstr ""
-"Fehler beim festtellen der KeeperFX Version. Dies ist eine Vorraussetzung zum senden des Absturzberichts."
+"Fehler beim festtellen der KeeperFX Version. Dies ist eine Vorraussetzung "
+"zum senden des Absturzberichts."
+
+#~ msgctxt "CDN|Download Server"
+#~ msgid "KeeperFX.net (Default, Germany)"
+#~ msgstr "KeeperFX.net (Standard, Deutschland)"
+
+#~ msgctxt "LauncherMainWindow|Menu"
+#~ msgid "Scan local network (MP)"
+#~ msgstr "Lokales Netzwerk scannen (MP)"
+
+#~ msgctxt "LauncherMainWindow|Menu"
+#~ msgid "Test internet lobby (MP)"
+#~ msgstr "Interne Lobby testen (MP)"
+
+#~ msgctxt "LauncherMainWindow|Menu"
+#~ msgid "Run packetfile"
+#~ msgstr "Packetfile starten"
+
+#~ msgctxt "ModManagerDialog|"
+#~ msgid "KeeperFX Mod Manager"
+#~ msgstr "KeeperFX Mod Manager"
+
+#~ msgctxt "ModManagerDialog|Header"
+#~ msgid "Mod Manager"
+#~ msgstr "Mod Manager"
+
+#~ msgctxt "RunPacketFileDialog|Dialog Title"
+#~ msgid "Run Packetfile"
+#~ msgstr "Packetfile starten"
+
+#~ msgctxt "RunPacketFileDialog|Header"
+#~ msgid "Run Packetfile"
+#~ msgstr "Packetfile starten"
+
+#~ msgctxt "RunPacketFileDialog|Information Label"
+#~ msgid ""
+#~ "Select a packetfile to replay. KeeperFX will be started and the "
+#~ "packetfile will automatically start playing."
+#~ msgstr ""
+#~ "Wähle ein Packetfile zum abspielen aus. KeeperFX wird gestartet und das "
+#~ "Packetfile wird automatisch abgespielt."
+
+#~ msgctxt "RunPacketFileDialog|Notice Label"
+#~ msgid "Packetsave will be disabled when loading a packetfile."
+#~ msgstr "Packetsave ist nicht verfügbar wenn ein Packetfile geladen wird."
+
+#~ msgctxt "RunPacketFileDialog|Button"
+#~ msgid "Cancel"
+#~ msgstr "Abbrechen"
+
+#~ msgctxt "SettingsDialog|Textinput Title Label"
+#~ msgid "Command character"
+#~ msgstr "Command-Zeichen"
+
+#~ msgctxt "SettingsDialog|Textinput Title Label"
+#~ msgid "Packetsave filename"
+#~ msgstr "Packetsave Dateiname"
+
+#~ msgctxt "SettingsDialog|Checkbox Toggle"
+#~ msgid "Enable Packetsave"
+#~ msgstr "Packetsave anschalten"
 
 #~ msgctxt "FileRemoverDialog|Window Title"
 #~ msgid "Remove unwanted files"
