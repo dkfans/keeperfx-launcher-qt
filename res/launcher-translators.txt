@@ -5,6 +5,7 @@ Thorgal,https://github.com/Thorgal93
 Alniarez,https://github.com/alniarez
 Aqua
 Dofi
+MAR,https://github.com/BarzenX
 Rusty,https://github.com/rustyspoonz
 AdamPlenty,https://github.com/AdamPlenty
 Quuz
