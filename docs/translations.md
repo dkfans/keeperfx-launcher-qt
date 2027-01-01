@@ -40,7 +40,7 @@ hold out on adding them until the game also supports the language.
 | Italian               | IT       | 97.8%     | 403/412        | [kammerer](https://github.com/Kammerer001)
 | French                | FR       | 80.1%     | 330/412        | AncientWay, [Thorgal](https://github.com/Thorgal93)
 | Spanish               | ES       | 85.2%     | 351/412        | [Alniarez](https://github.com/alniarez)
-| German                | DE       | 73.8%     | 304/412        | Aqua, Dofi
+| German                | DE       | 100%      | 412/412        | Aqua, Dofi, [MAR](https://github.com/BarzenX)
 | Polish                | PL       | 71.8%     | 296/412        | [Rusty](https://github.com/rustyspoonz)
 | Swedish               | SV       |           |                | 
 | Japanese              | JA       | 80.1%     | 330/412        | [AdamPlenty](https://github.com/AdamPlenty)
