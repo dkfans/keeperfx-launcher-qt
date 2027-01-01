@@ -39,6 +39,9 @@ void LauncherOptions::processApp(QApplication &app)
     QVector<QCommandLineOption> options = {
 
         // Toggle options
+#ifdef Q_OS_WINDOWS
+        {"steam-play",                  "Start KeeperFX directly from Steam and exit when the game closes"},
+#endif
         {"disable-logfile",             "Do not log the debug output of the launcher to a file"},
         {"skip-verify",                 "Skip the certificate verification process"},
         {"install",                     "Start the KeeperFX install procedure"},

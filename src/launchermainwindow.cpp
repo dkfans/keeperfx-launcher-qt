@@ -2,6 +2,8 @@
 #include "./ui_launchermainwindow.h"
 
 #include <QCheckBox>
+#include <QClipboard>
+#include <QDir>
 #include <QDesktopServices>
 #include <QFile>
 #include <QJsonArray>
@@ -449,6 +451,33 @@ void LauncherMainWindow::setupPlayExtraMenu()
             Settings::setLauncherSetting("GAME_HEAVY_LOG_ENABLED", enabled);
         });
     }
+
+#ifdef Q_OS_WINDOWS
+    menu->addSeparator();
+    menu->addAction(tr("Set up Steam Play button...", "Menu"), [this]() {
+        const QString title = tr("Play KeeperFX from Steam", "MessageBox Title");
+        const QString command = "\"" + QDir::toNativeSeparators(QCoreApplication::applicationFilePath())
+                                + "\" --steam-play -- %command%";
+
+        QMessageBox dialog(QMessageBox::Information, title,
+                           tr("Copy the launch option and open Dungeon Keeper Gold in Steam?\n\n"
+                              "Under General, paste it into Launch Options. Save any existing options first. "
+                              "To undo this change, clear the field or restore your previous options.",
+                              "MessageBox Text"),
+                           QMessageBox::Ok | QMessageBox::Cancel, this);
+        dialog.setDetailedText(command);
+        if (dialog.exec() != QMessageBox::Ok) {
+            return;
+        }
+
+        QApplication::clipboard()->setText(command);
+        if (!QDesktopServices::openUrl(QUrl("steam://gameproperties/1996630"))) {
+            QMessageBox::information(this, title,
+                                     tr("Launch option copied. Open Dungeon Keeper Gold's Properties in Steam "
+                                        "and paste it into General > Launch Options.", "MessageBox Text"));
+        }
+    });
+#endif
 
     // Attach the menu to the button
     ui->playExtraButton->setMenu(menu);

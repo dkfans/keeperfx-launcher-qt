@@ -12,6 +12,17 @@ Codename: **CutieLauncher**
 You can download it from the KeeperFX workshop: https://keeperfx.net/workshop/item/739/cutielauncher-alpha
 
 
+## Play KeeperFX from Steam on Windows
+
+Open the menu next to **Play** and choose **Set up Steam Play button...**.
+Confirm to copy the launch option and open Dungeon Keeper Gold's properties in Steam.
+Save any existing launch options, then paste into **General → Launch Options**.
+
+Steam's **Play** button now starts KeeperFX with your launcher settings.
+If you move the launcher, repeat setup. To switch back, clear the field or restore
+your previous options. The launcher does not edit Steam files or replace DOSBox.
+
+
 ## Development
 
 - Get QT Creator
