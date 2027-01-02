@@ -14,6 +14,8 @@
 using namespace Qt::StringLiterals;
 
 #include "crashdialog.h"
+#include "game.h"
+#include "kfxversion.h"
 #include "helper.h"
 #include "launchermainwindow.h"
 #include "launcheroptions.h"
@@ -358,6 +360,29 @@ int main(int argc, char *argv[])
         }
         return 0;
     }
+
+#ifdef Q_OS_WINDOWS
+    // Steam expands %command% after "--". Never execute or forward that original command.
+    if (LauncherOptions::isSet("steam-play")) {
+        if (!KfxVersion::loadCurrentVersion()) {
+            QMessageBox::warning(nullptr, QCoreApplication::translate("main", "KeeperFX Error"),
+                                 QCoreApplication::translate("main", "Unable to load KeeperFX. Open the launcher to check your installation."));
+            return 1;
+        }
+
+        Game game;
+        app.setQuitOnLastWindowClosed(false);
+        QObject::connect(&game, &Game::gameEnded, &app, [](int code, QProcess::ExitStatus status) {
+            QCoreApplication::exit(status == QProcess::NormalExit ? code : 1);
+        }, Qt::QueuedConnection);
+        if (!game.start(Game::StartType::NORMAL)) {
+            QMessageBox::warning(nullptr, QCoreApplication::translate("main", "KeeperFX Error"),
+                                 QCoreApplication::translate("main", "Failed to start KeeperFX.\n\n%1").arg(game.getErrorString()));
+            return 1;
+        }
+        return app.exec();
+    }
+#endif
 
     // Create the main window and show it
     LauncherMainWindow mainWindow;
