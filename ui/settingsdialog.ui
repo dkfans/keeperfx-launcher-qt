@@ -281,7 +281,7 @@ Note: This is not a percentage</string>
                  <string notr="true">margin-left: 28px;</string>
                 </property>
                 <property name="text">
-                 <string>Campaign max. replays</string>
+                 <string comment="Textinput Title Label">Campaign max. replays</string>
                 </property>
                </widget>
               </item>
@@ -294,7 +294,7 @@ Note: This is not a percentage</string>
                  <string notr="true">margin-left: 28px;</string>
                 </property>
                 <property name="text">
-                 <string>Freeplay max. replays</string>
+                 <string comment="Textinput Title Label">Freeplay max. replays</string>
                 </property>
                </widget>
               </item>
@@ -307,7 +307,7 @@ Note: This is not a percentage</string>
                  <string notr="true">margin-left: 28px;</string>
                 </property>
                 <property name="text">
-                 <string>Multiplayer max. replays</string>
+                 <string comment="Textinput Title Label">Multiplayer max. replays</string>
                 </property>
                </widget>
               </item>
