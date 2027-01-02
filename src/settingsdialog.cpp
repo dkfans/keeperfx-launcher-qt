@@ -117,6 +117,9 @@ SettingsDialog::SettingsDialog(QWidget *parent)
     ui->comboBoxRenderer->addItem(tr("Software", "Renderer Dropdown"), "SOFTWARE");
     if (KfxVersion::hasFunctionality("opengl_renderer") == true) {
         ui->comboBoxRenderer->addItem(tr("OpenGL", "Renderer Dropdown"), "OPENGL");
+        if(KfxVersion::hasFunctionality("automatically_select_renderer") == true){
+            ui->comboBoxRenderer->addItem(tr("Automatic", "Renderer Dropdown"), "AUTO");
+        }
     } else {
         ui->labelRenderer->setDisabled(true);
         ui->comboBoxRenderer->setDisabled(true);
