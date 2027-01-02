@@ -767,14 +767,14 @@ Note: This is not a percentage</string>
                  <property name="bottomMargin">
                   <number>16</number>
                  </property>
-                 <item row="2" column="0">
+                 <item row="3" column="0">
                   <widget class="QLabel" name="labelCreatureFlowerSize">
                    <property name="text">
                     <string comment="Textinput Title Label">Creature flower size</string>
                    </property>
                   </widget>
                  </item>
-                 <item row="2" column="1">
+                 <item row="3" column="1">
                   <widget class="QWidget" name="widgetCreatureFlowerSize" native="true">
                    <layout class="QHBoxLayout" name="horizontalLayout_11">
                     <property name="leftMargin">
@@ -802,14 +802,14 @@ Note: This is not a percentage</string>
                    </layout>
                   </widget>
                  </item>
-                 <item row="3" column="0">
+                 <item row="4" column="0">
                   <widget class="QLabel" name="labelHandSize">
                    <property name="text">
                     <string comment="Textinput Title Label">Hand size</string>
                    </property>
                   </widget>
                  </item>
-                 <item row="3" column="1">
+                 <item row="4" column="1">
                   <widget class="QWidget" name="widgetHandSize" native="true">
                    <layout class="QHBoxLayout" name="horizontalLayout_12">
                     <property name="leftMargin">
@@ -837,14 +837,14 @@ Note: This is not a percentage</string>
                    </layout>
                   </widget>
                  </item>
-                 <item row="4" column="0">
+                 <item row="5" column="0">
                   <widget class="QLabel" name="labelLineBoxSize">
                    <property name="text">
                     <string comment="Textinput Title Label">Select box line size</string>
                    </property>
                   </widget>
                  </item>
-                 <item row="4" column="1">
+                 <item row="5" column="1">
                   <widget class="QWidget" name="widgetBoxSize" native="true">
                    <layout class="QHBoxLayout" name="horizontalLayout_13">
                     <property name="leftMargin">
@@ -872,7 +872,7 @@ Note: This is not a percentage</string>
                    </layout>
                   </widget>
                  </item>
-                 <item row="5" column="0">
+                 <item row="6" column="0">
                   <widget class="QLabel" name="labelGuiBlinkRate">
                    <property name="text">
                     <string comment="Textinput Title Label">GUI blink rate
@@ -883,10 +883,10 @@ Note: This is not a percentage</string>
                    </property>
                   </widget>
                  </item>
-                 <item row="5" column="1">
+                 <item row="6" column="1">
                   <widget class="QLineEdit" name="lineEditGuiBlinkRate"/>
                  </item>
-                 <item row="6" column="0">
+                 <item row="7" column="0">
                   <widget class="QLabel" name="labelNeutralFlashRate">
                    <property name="text">
                     <string comment="Textinput Title Label">Neutral flash rate
@@ -897,10 +897,10 @@ Note: This is not a percentage</string>
                    </property>
                   </widget>
                  </item>
-                 <item row="6" column="1">
+                 <item row="7" column="1">
                   <widget class="QLineEdit" name="lineEditNeutralFlashRate"/>
                  </item>
-                 <item row="7" column="0" colspan="2">
+                 <item row="8" column="0" colspan="2">
                   <widget class="QCheckBox" name="checkBoxParchmentMapFade">
                    <property name="text">
                     <string comment="Checkbox Toggle">Enable map fade animation</string>
@@ -929,6 +929,48 @@ Full (Letterbox) = same as 'Full' but with black under the sidebar</string>
                    <property name="text">
                     <string comment="Checkbox Toggle">Show creature outline trough walls</string>
                    </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="0">
+                  <widget class="QLabel" name="labelChatFontSize">
+                   <property name="text">
+                    <string comment="Textinput Title Label">Chat font size</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="1">
+                  <widget class="QWidget" name="widgetChatFontSize" native="true">
+                   <layout class="QHBoxLayout" name="horizontalLayout_15">
+                    <property name="leftMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>0</number>
+                    </property>
+                    <item>
+                     <widget class="QSpinBox" name="spinBoxChatFontSize">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="labelChatFontSizeMeasurement">
+                      <property name="text">
+                       <string comment="Measurement Unit Label">px</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
                   </widget>
                  </item>
                 </layout>

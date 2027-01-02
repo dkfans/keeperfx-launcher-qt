@@ -243,6 +243,13 @@ SettingsDialog::SettingsDialog(QWidget *parent)
         ui->checkBoxCreatureOutline->setDisabled(true);
     }
 
+    // Chat Font Size
+    if(KfxVersion::hasFunctionality("chat_font_size") == false) {
+        ui->labelChatFontSize->setDisabled(true);
+        ui->spinBoxChatFontSize->setDisabled(true);
+        ui->labelChatFontSizeMeasurement->setDisabled(true);
+    }
+
     if(KfxVersion::hasFunctionality("new_display_mode")){
         for (QWidget *child : ui->resolutionFrame2->findChildren<QWidget *>()) {
             child->setVisible(false);
@@ -1005,6 +1012,12 @@ void SettingsDialog::loadSettings()
 
     }
 
+    if(KfxVersion::hasFunctionality("chat_font_size") == true) {
+        ui->spinBoxChatFontSize->setValue(Settings::getKfxSetting("CHAT_FONT_SIZE").toInt());
+    } else {
+        ui->spinBoxChatFontSize->setValue(20);
+    }
+
     ui->lineEditCreatureFlowerSize->setText(Settings::getKfxSetting("CREATURE_STATUS_SIZE").toString());
     ui->lineEditLineBoxSize->setText(Settings::getKfxSetting("LINE_BOX_SIZE").toString());
     ui->lineEditHandSize->setText(Settings::getKfxSetting("HAND_SIZE").toString());
@@ -1406,6 +1419,10 @@ void SettingsDialog::saveSettings()
         }
         Settings::setKfxSetting("FRONTEND_RES", resolutionString);
 
+    }
+
+    if(KfxVersion::hasFunctionality("chat_font_size") == true) {
+        Settings::setKfxSetting("CHAT_FONT_SIZE", ui->spinBoxChatFontSize->value());
     }
 
     Settings::setKfxSetting("CREATURE_STATUS_SIZE", ui->lineEditCreatureFlowerSize->text());
