@@ -226,6 +226,23 @@ SettingsDialog::SettingsDialog(QWidget *parent)
         ui->checkBoxEnableTagModeToggle->setDisabled(true);
     }
 
+    // Creature outline
+    if (KfxVersion::hasFunctionality("creature_outline") == true) {
+        // Make renderer backend change this depending on availability
+        connect(ui->comboBoxRenderer, &QComboBox::currentIndexChanged, this, [this](int index) {
+            QString rendererOption = ui->comboBoxRenderer->currentData().toString();
+            if(rendererOption == "SOFTWARE"){
+                ui->checkBoxCreatureOutline->setDisabled(true);
+                ui->checkBoxCreatureOutline->setChecked(false);
+            } else {
+                ui->checkBoxCreatureOutline->setDisabled(false);
+                ui->checkBoxCreatureOutline->setChecked(Settings::getKfxSetting("CREATURE_OUTLINE") == true);
+            }
+        });
+    } else {
+        ui->checkBoxCreatureOutline->setDisabled(true);
+    }
+
     if(KfxVersion::hasFunctionality("new_display_mode")){
         for (QWidget *child : ui->resolutionFrame2->findChildren<QWidget *>()) {
             child->setVisible(false);
@@ -1022,6 +1039,17 @@ void SettingsDialog::loadSettings()
         ui->comboBoxViewportMode->setCurrentIndex(ui->comboBoxViewportMode->findData(Settings::getKfxSetting("VIEWPORT_MODE").toString()));
     }
 
+    if (KfxVersion::hasFunctionality("creature_outline") == true) {
+        QString rendererOption = ui->comboBoxRenderer->currentData().toString();
+        if(rendererOption == "SOFTWARE"){
+            ui->checkBoxCreatureOutline->setDisabled(true);
+            ui->checkBoxCreatureOutline->setChecked(false);
+        } else {
+            ui->checkBoxCreatureOutline->setDisabled(false);
+            ui->checkBoxCreatureOutline->setChecked(Settings::getKfxSetting("CREATURE_OUTLINE") == true);
+        }
+    }
+
     // =========================================================================
     // ================================ SOUND ==================================
     // =========================================================================
@@ -1393,6 +1421,10 @@ void SettingsDialog::saveSettings()
 
     if (KfxVersion::hasFunctionality("viewport_mode") == true) {
         Settings::setKfxSetting("VIEWPORT_MODE", ui->comboBoxViewportMode->currentData().toString());
+    }
+
+    if (KfxVersion::hasFunctionality("creature_outline") == true) {
+        Settings::setKfxSetting("CREATURE_OUTLINE", ui->checkBoxCreatureOutline->isChecked());
     }
 
     // =========================================================================

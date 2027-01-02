@@ -47,6 +47,7 @@ const QMap<QString, QPair<QString, QString>> KfxVersion::versionFunctionaltyMap 
     {"replays",                                 {"",      "1.4.0.5464"}},
     {"new_display_mode",                        {"",      "1.4.0.5655"}},
     {"automatically_select_renderer",           {"",      "1.4.0.5672"}},
+    {"creature_outline",                        {"",      "1.4.0.5677"}},
 
 
 
