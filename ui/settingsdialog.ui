@@ -986,8 +986,8 @@ Full (Letterbox) = same as 'Full' but with black under the sidebar</string>
            <item>
             <widget class="QFrame" name="frame_7">
              <property name="sizePolicy">
-              <sizepolicy hsizetype="Ignored" vsizetype="Expanding">
-               <horstretch>0</horstretch>
+              <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
+               <horstretch>1</horstretch>
                <verstretch>0</verstretch>
               </sizepolicy>
              </property>
@@ -1074,8 +1074,8 @@ Classic = Every sound plays at full volume, but with a maximum of 100 sounds.</s
            <item>
             <widget class="QFrame" name="frame_8">
              <property name="sizePolicy">
-              <sizepolicy hsizetype="Ignored" vsizetype="Expanding">
-               <horstretch>0</horstretch>
+              <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
+               <horstretch>1</horstretch>
                <verstretch>0</verstretch>
               </sizepolicy>
              </property>
@@ -1848,8 +1848,8 @@ Disable this if the mouse feels off.</string>
            <item>
             <widget class="QFrame" name="formLayoutLeft">
              <property name="sizePolicy">
-              <sizepolicy hsizetype="Ignored" vsizetype="MinimumExpanding">
-               <horstretch>0</horstretch>
+              <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
+               <horstretch>1</horstretch>
                <verstretch>0</verstretch>
               </sizepolicy>
              </property>
@@ -1902,8 +1902,8 @@ Disable this if the mouse feels off.</string>
            <item>
             <widget class="QFrame" name="formLayoutRight">
              <property name="sizePolicy">
-              <sizepolicy hsizetype="Ignored" vsizetype="MinimumExpanding">
-               <horstretch>0</horstretch>
+              <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
+               <horstretch>1</horstretch>
                <verstretch>0</verstretch>
               </sizepolicy>
              </property>
