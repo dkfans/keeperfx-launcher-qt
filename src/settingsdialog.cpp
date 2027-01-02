@@ -386,6 +386,17 @@ SettingsDialog::SettingsDialog(QWidget *parent)
     ui->comboBoxAtmoVolume->addItem(tr("Medium", "Atmosphere Volume Dropdown"), "MEDIUM");
     ui->comboBoxAtmoVolume->addItem(tr("High", "Atmosphere Volume Dropdown"), "HIGH");
 
+
+
+    // Sound Mixing
+    ui->comboBoxSoundMixing->addItem(tr("Classic", "Sound Mixing Dropdown"), "CLASSIC");
+    if(KfxVersion::hasFunctionality("sound_mixing") == true){
+        ui->comboBoxSoundMixing->addItem(tr("Balanced (Default)", "Sound Mixing Dropdown"), "BALANCED");
+        ui->comboBoxSoundMixing->addItem(tr("Unlimited", "Sound Mixing Dropdown"), "UNLIMITED");
+    } else {
+        ui->comboBoxSoundMixing->setDisabled(true);
+    }
+
     // Release dropdown
     ui->comboBoxReleaseChannel->addItem(tr("Stable (Default)", "Game Release Channel"), "STABLE");
     ui->comboBoxReleaseChannel->addItem(tr("Alpha", "Game Release Channel"), "ALPHA");
@@ -1069,6 +1080,13 @@ void SettingsDialog::loadSettings()
     ui->comboBoxAtmoVolume->setCurrentIndex(
         ui->comboBoxAtmoVolume->findData(Settings::getKfxSetting("ATMOS_VOLUME").toString()));
 
+    // Sound Mixing
+    if(KfxVersion::hasFunctionality("sound_mixing") == true){
+        ui->comboBoxSoundMixing->setCurrentIndex(ui->comboBoxSoundMixing->findData(Settings::getKfxSetting("SOUND_MIXING").toString()));
+    } else {
+        ui->comboBoxSoundMixing->setCurrentIndex(ui->comboBoxSoundMixing->findData("CLASSIC"));
+    }
+
     // Atmospheric checkbox disable / enable extra info
     bool isAtmoSoundsEnabled = Settings::getKfxSetting("ATMOSPHERIC_SOUNDS") == true;
     ui->labelAtmoFrequency->setDisabled(!isAtmoSoundsEnabled);
@@ -1438,6 +1456,10 @@ void SettingsDialog::saveSettings()
     Settings::setKfxSetting("ATMOSPHERIC_SOUNDS", ui->checkBoxEnableAtmoSounds->isChecked());
     Settings::setKfxSetting("ATMOS_FREQUENCY", ui->comboBoxAtmoFrequency->currentData().toString());
     Settings::setKfxSetting("ATMOS_VOLUME", ui->comboBoxAtmoVolume->currentData().toString());
+
+    if (KfxVersion::hasFunctionality("sound_mixing") == true) {
+        Settings::setKfxSetting("SOUND_MIXING", ui->comboBoxSoundMixing->currentData().toString());
+    }
 
     // =========================================================================
     // ================================ INPUT ==================================

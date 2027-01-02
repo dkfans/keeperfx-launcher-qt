@@ -46,6 +46,7 @@ const QMap<QString, QPair<QString, QString>> KfxVersion::versionFunctionaltyMap 
     {"map_fade_animation",                      {"",      "1.4.0.5415"}},
     {"replays",                                 {"",      "1.4.0.5464"}},
     {"new_display_mode",                        {"",      "1.4.0.5655"}},
+    {"sound_mixing",                            {"",      "1.4.0.5666"}},
     {"automatically_select_renderer",           {"",      "1.4.0.5672"}},
     {"creature_outline",                        {"",      "1.4.0.5677"}},
 

@@ -1010,7 +1010,35 @@ Full (Letterbox) = same as 'Full' but with black under the sidebar</string>
               <property name="bottomMargin">
                <number>0</number>
               </property>
-              <item row="4" column="0">
+              <item row="0" column="0" colspan="2">
+               <widget class="QCheckBox" name="checkBoxEnableSound">
+                <property name="text">
+                 <string comment="Checkbox Toggle">Enable sound</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0" colspan="2">
+               <widget class="QCheckBox" name="checkBoxUseCDMusic">
+                <property name="text">
+                 <string comment="Checkbox Toggle">Use CD music instead of local files</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="0" colspan="2">
+               <widget class="QCheckBox" name="checkBoxPauseMusicWhenPaused">
+                <property name="text">
+                 <string comment="Checkbox Toggle">Pause music when game is paused</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="0" colspan="2">
+               <widget class="QCheckBox" name="checkBoxMuteAudioWhenNotFocused">
+                <property name="text">
+                 <string comment="Checkbox Toggle">Mute audio when game is not focused</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="0">
                <spacer name="verticalSpacer_5">
                 <property name="orientation">
                  <enum>Qt::Orientation::Vertical</enum>
@@ -1023,33 +1051,22 @@ Full (Letterbox) = same as 'Full' but with black under the sidebar</string>
                 </property>
                </spacer>
               </item>
-              <item row="3" column="0" colspan="2">
-               <widget class="QCheckBox" name="checkBoxMuteAudioWhenNotFocused">
+              <item row="1" column="0">
+               <widget class="QLabel" name="labelSoundMixing">
+                <property name="toolTip">
+                 <string comment="Sound Mixing Tooltip">How sounds mix when many play at once.
+
+Balanced = Copies of a sound share their volume, so big fights stay clear. (Default)
+Unlimited = Every sound plays at full volume.
+Classic = Every sound plays at full volume, but with a maximum of 100 sounds.</string>
+                </property>
                 <property name="text">
-                 <string comment="Checkbox Toggle">Mute audio when game is not focused</string>
+                 <string comment="Dropdown Title Label">Sound Mixing</string>
                 </property>
                </widget>
               </item>
-              <item row="2" column="0" colspan="2">
-               <widget class="QCheckBox" name="checkBoxPauseMusicWhenPaused">
-                <property name="text">
-                 <string comment="Checkbox Toggle">Pause music when game is paused</string>
-                </property>
-               </widget>
-              </item>
-              <item row="1" column="0" colspan="2">
-               <widget class="QCheckBox" name="checkBoxUseCDMusic">
-                <property name="text">
-                 <string comment="Checkbox Toggle">Use CD music instead of local files</string>
-                </property>
-               </widget>
-              </item>
-              <item row="0" column="0" colspan="2">
-               <widget class="QCheckBox" name="checkBoxEnableSound">
-                <property name="text">
-                 <string comment="Checkbox Toggle">Enable sound</string>
-                </property>
-               </widget>
+              <item row="1" column="1">
+               <widget class="QComboBox" name="comboBoxSoundMixing"/>
               </item>
              </layout>
             </widget>
